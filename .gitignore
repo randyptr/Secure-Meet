@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
+
+# Large model weights (too big for GitHub)
+ssl_antispoofing/Best_LA_model_for_DF.pth
+ssl_antispoofing/LA_model.pth
+
+# User test samples
+ssl_antispoofing/eval/
+
+# All runtime data
+data/
+
+# Large meeting audio
+Enrolment/Original MP3/
+Enrolment/Original MP4/
+
+# SSL repo — only keep Python source, skip eval data
+ssl_antispoofing/SSL_Anti-spoofing/DF-keys-stage-1/
+ssl_antispoofing/SSL_Anti-spoofing/LA-keys-stage-1/
+ssl_antispoofing/SSL_Anti-spoofing/Scores/
+ssl_antispoofing/SSL_Anti-spoofing/database/
+ssl_antispoofing/SSL_Anti-spoofing/fairseq-*/
+ssl_antispoofing/SSL_Anti-spoofing/.gitignore
+
+# Old dependencies
+pretrained_models/
+.Rhistory
+Enrolment/

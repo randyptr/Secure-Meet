@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureMeet</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0f1117;color:#e1e4e8;max-width:1000px;margin:0 auto;padding:20px}
+h1{color:#58a6ff;margin-bottom:5px}
+.caption{color:#8b949e;margin-bottom:20px}
+.tabs{display:flex;gap:2px;margin-bottom:20px;border-bottom:1px solid #30363d}
+.tab{padding:10px 20px;cursor:pointer;border:none;background:none;color:#8b949e;font-size:14px;border-bottom:2px solid transparent}
+.tab.active{color:#58a6ff;border-bottom-color:#58a6ff}
+.panel{display:none}
+.panel.active{display:block}
+.row{display:flex;gap:20px;flex-wrap:wrap}
+.col{flex:1;min-width:280px}
+.col2{flex:2;min-width:280px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:20px;margin-bottom:15px}
+input,select,button{width:100%;padding:8px 12px;margin:6px 0;background:#0d1117;color:#e1e4e8;border:1px solid #30363d;border-radius:6px;font-size:14px}
+button{cursor:pointer;font-weight:500;transition:.15s}
+button:hover{opacity:.85}
+.btn-primary{background:#238636;border-color:#238636;color:#fff}
+.btn-danger{background:#da3633;border-color:#da3633;color:#fff}
+.btn-warn{background:#9e6a03;border-color:#9e6a03;color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid #21262d;font-size:13px}
+th{color:#8b949e;font-weight:500}
+.status{display:inline-block;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:500}
+.status-ok{background:#1a3329;color:#3fb950}
+.status-err{background:#3b1c1c;color:#f85149}
+.status-warn{background:#332f1a;color:#d29922}
+.msg{padding:5px 0;font-size:13px}
+.msg-ok{color:#3fb950}
+.msg-err{color:#f85149}
+.msg-warn{color:#d29922}
+.progress-bar{width:100%;height:6px;background:#21262d;border-radius:3px;margin:10px 0;overflow:hidden}
+.progress-fill{height:100%;background:#238636;border-radius:3px;transition:width .3s}
+.progress-stages{list-style:none;padding:0}
+.progress-stages li{color:#484f58;font-size:13px;padding:3px 0}
+.progress-stages li.done{color:#3fb950}
+.progress-stages li.done::before{content:"✓ ";color:#3fb950}
+.progress-stages li.active{color:#58a6ff;font-weight:500}
+.progress-stages li.active::before{content:"⏳ ";color:#d29922}
+.chat{margin-top:10px}
+.chat-msg{margin:8px 0;padding:8px 12px;border-radius:6px;font-size:13px}
+.chat-user{background:#1a2332;margin-left:40px}
+.chat-bot{background:#161b22;margin-right:40px;border:1px solid #30363d}
+.chat-sources{font-size:11px;color:#8b949e;margin-top:4px;padding-top:4px;border-top:1px solid #30363d}
+label{font-size:13px;color:#8b949e;display:block;margin-top:8px}
+input[type=file]{padding:5px 8px;font-size:13px}
+.recording{background:#da3633!important;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+#rec-status{font-size:12px;color:#d29922;margin:4px 0;min-height:18px}
+</style>
+</head>
+<body>
+
+<h1>🔒 SecureMeet</h1>
+<p class="caption">Secure Intelligent Meeting Room — all models loaded</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('enroll')">📝 Enrollment</button>
+  <button class="tab" onclick="switchTab('admit')">🔐 Admission</button>
+  <button class="tab" onclick="switchTab('meeting')">🎙️ Meeting</button>
+  <button class="tab" onclick="switchTab('intel')">🧠 Intelligence</button>
+</div>
+
+<!-- ENROLLMENT -->
+<div id="panel-enroll" class="panel active">
+  <div class="row">
+    <div class="col">
+      <div class="card">
+        <h3>Enroll Speaker</h3>
+        <label>Full Name</label>
+        <input id="enroll-name" placeholder="e.g. Amar Patel">
+        <label>Role</label>
+        <input id="enroll-role" placeholder="e.g. Manager">
+        <label>Voice Sample</label>
+        <input type="file" id="enroll-audio" accept=".wav,.mp3">
+        <div style="text-align:center;color:#484f58;margin:8px 0">— or —</div>
+        <button id="rec-btn" onclick="toggleRecording()">🎤 Record from Microphone</button>
+        <div id="rec-status"></div>
+        <button onclick="saveUtterance()">💾 Save Utterance</button>
+        <button class="btn-primary" onclick="enrollSpeaker()">✅ Enroll Speaker</button>
+        <div id="enroll-msg"></div>
+      </div>
+    </div>
+    <div class="col2">
+      <div class="card">
+        <h3>Enrolled Speakers</h3>
+        <table><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Action</th></tr></thead>
+        <tbody id="profiles-table"><tr><td colspan="4">Loading...</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMISSION -->
+<div id="panel-admit" class="panel">
+  <div class="row">
+    <div class="col">
+      <div class="card">
+        <h3>Verify Attendee</h3>
+        <input type="file" id="admit-audio" accept=".wav,.mp3">
+        <div style="text-align:center;color:#484f58;margin:8px 0">— or —</div>
+        <button id="admit-rec-btn" onclick="toggleAdmitRecording()">🎤 Record from Microphone</button>
+        <div id="admit-rec-status"></div>
+        <button class="btn-primary" onclick="verifyAttendee()">🔍 Verify</button>
+        <div id="admit-msg"></div>
+      </div>
+    </div>
+    <div class="col2">
+      <div class="card">
+        <h3>Admission Results</h3>
+        <table><thead><tr><th>Name</th><th>Status</th><th>Verify Score</th></tr></thead>
+        <tbody id="admit-table"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEETING -->
+<div id="panel-meeting" class="panel">
+  <div class="card">
+    <h3>Process Meeting</h3>
+    <input type="file" id="meeting-audio" accept=".wav,.mp3">
+    <div style="text-align:center;color:#484f58;margin:8px 0">— or —</div>
+    <button id="meet-rec-btn" onclick="toggleMeetRecording()">🎤 Record from Microphone (Live Demo)</button>
+    <div id="meet-rec-status"></div>
+    <button class="btn-primary" id="process-btn" onclick="processMeeting()">▶️ Process Audio</button>
+    <div id="meeting-msg" style="margin-top:8px"></div>
+    <div class="progress-bar" id="progress-bar-container" style="display:none"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <ul class="progress-stages" id="progress-stages"></ul>
+  </div>
+  <div class="card" id="transcript-card" style="display:none">
+    <h3>Transcript <span id="meeting-id-label"></span></h3>
+    <table><thead><tr><th>Speaker</th><th>Time</th><th>Text</th></tr></thead>
+    <tbody id="transcript-table"></tbody></table>
+  </div>
+</div>
+
+<!-- INTELLIGENCE -->
+<div id="panel-intel" class="panel">
+  <div class="row">
+    <div class="col">
+      <div class="card">
+        <h3>Meeting ID</h3>
+        <input id="intel-mid" placeholder="Meeting ID from processing">
+        <button class="btn-primary" onclick="genSummary()">📋 Generate Summary</button>
+        <div id="summary-output" style="margin-top:10px;font-size:13px;line-height:1.6"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Personal Report</h3>
+        <input id="report-attendee" placeholder="Attendee name">
+        <button class="btn-primary" onclick="genReport()">📄 Generate Report</button>
+        <div id="report-output" style="margin-top:10px;font-size:13px;line-height:1.6"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Q&A Chatbot</h3>
+    <input id="qa-question" placeholder="Ask about the meeting...">
+    <button class="btn-primary" onclick="askQuestion()">Send</button>
+    <div id="qa-chat" class="chat"></div>
+  </div>
+</div>
+
+<script>
+const API = '';
+let meetingId = '';
+let mediaRecorder = null;
+let audioChunks = [];
+let recordingBlob = null;
+let admitMediaRecorder = null;
+let admitAudioChunks = [];
+let admitRecordingBlob = null;
+let meetMediaRecorder = null;
+let meetAudioChunks = [];
+let meetRecordingBlob = null;
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'enroll') loadProfiles();
+}
+
+async function loadProfiles() {
+  const r = await fetch(API+'/api/profiles');
+  const data = await r.json();
+  const tbody = document.getElementById('profiles-table');
+  if (data.length === 0) { tbody.innerHTML = '<tr><td colspan="4">No speakers enrolled</td></tr>'; return; }
+  tbody.innerHTML = data.map(p =>
+    `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.role}</td><td><button class="btn-danger" style="width:auto;padding:4px 12px" onclick="deleteProfile(${p.id})">Delete</button></td></tr>`
+  ).join('');
+}
+
+async function deleteProfile(id) {
+  try {
+    const r = await fetch(API+'/api/profiles/'+id, {method:'DELETE'});
+    if (!r.ok) { const d = await r.json(); alert('Delete failed: ' + (d.detail||d.error||'unknown')); return; }
+    loadProfiles();
+  } catch(e) { alert('Delete error: '+e); }
+}
+
+/* ── Microphone Recording ──────────────────────────────────────── */
+
+async function toggleRecording() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    mediaRecorder = new MediaRecorder(stream, {mimeType:'audio/webm'});
+    audioChunks = [];
+    mediaRecorder.ondataavailable = e => { if (e.data.size>0) audioChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      recordingBlob = new Blob(audioChunks, {type:'audio/webm'});
+      stream.getTracks().forEach(t => t.stop());
+      document.getElementById('rec-btn').classList.remove('recording');
+      document.getElementById('rec-btn').textContent = '🎤 Record from Microphone';
+      document.getElementById('rec-status').textContent = `✅ Recorded ${(recordingBlob.size/1024).toFixed(0)} KB — ready to save`;
+    };
+    mediaRecorder.start();
+    document.getElementById('rec-btn').classList.add('recording');
+    document.getElementById('rec-btn').textContent = '⏹ Stop Recording';
+    document.getElementById('rec-status').textContent = '🔴 Recording... click Stop when done';
+  } catch(e) {
+    document.getElementById('rec-status').textContent = '❌ Microphone access denied';
+  }
+}
+
+async function toggleAdmitRecording() {
+  if (admitMediaRecorder && admitMediaRecorder.state === 'recording') {
+    admitMediaRecorder.stop();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    admitMediaRecorder = new MediaRecorder(stream, {mimeType:'audio/webm'});
+    admitAudioChunks = [];
+    admitMediaRecorder.ondataavailable = e => { if (e.data.size>0) admitAudioChunks.push(e.data); };
+    admitMediaRecorder.onstop = () => {
+      admitRecordingBlob = new Blob(admitAudioChunks, {type:'audio/webm'});
+      stream.getTracks().forEach(t => t.stop());
+      document.getElementById('admit-rec-btn').classList.remove('recording');
+      document.getElementById('admit-rec-btn').textContent = '🎤 Record from Microphone';
+      document.getElementById('admit-rec-status').textContent = `✅ Recorded ${(admitRecordingBlob.size/1024).toFixed(0)} KB — ready to verify`;
+    };
+    admitMediaRecorder.start();
+    document.getElementById('admit-rec-btn').classList.add('recording');
+    document.getElementById('admit-rec-btn').textContent = '⏹ Stop Recording';
+    document.getElementById('admit-rec-status').textContent = '🔴 Recording... click Stop when done';
+  } catch(e) {
+    document.getElementById('admit-rec-status').textContent = '❌ Microphone access denied';
+  }
+}
+
+async function toggleMeetRecording() {
+  if (meetMediaRecorder && meetMediaRecorder.state === 'recording') {
+    meetMediaRecorder.stop();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    meetMediaRecorder = new MediaRecorder(stream, {mimeType:'audio/webm'});
+    meetAudioChunks = [];
+    meetMediaRecorder.ondataavailable = e => { if (e.data.size>0) meetAudioChunks.push(e.data); };
+    meetMediaRecorder.onstop = () => {
+      meetRecordingBlob = new Blob(meetAudioChunks, {type:'audio/webm'});
+      stream.getTracks().forEach(t => t.stop());
+      document.getElementById('meet-rec-btn').classList.remove('recording');
+      document.getElementById('meet-rec-btn').textContent = '🎤 Record from Microphone (Live Demo)';
+      document.getElementById('meet-rec-status').textContent = `✅ Recorded ${(meetRecordingBlob.size/1024).toFixed(0)} KB — ready to process`;
+    };
+    meetMediaRecorder.start();
+    document.getElementById('meet-rec-btn').classList.add('recording');
+    document.getElementById('meet-rec-btn').textContent = '⏹ Stop Recording';
+    document.getElementById('meet-rec-status').textContent = '🔴 Recording... click Stop when done';
+  } catch(e) {
+    document.getElementById('meet-rec-status').textContent = '❌ Microphone access denied';
+  }
+}
+
+/* ── Enrollment ───────────────────────────────────────────────── */
+
+async function saveUtterance() {
+  const name = document.getElementById('enroll-name').value;
+  const msg = document.getElementById('enroll-msg');
+  let file = document.getElementById('enroll-audio').files[0];
+
+  if (!name) { msg.innerHTML='<span class="msg-err">Enter a name</span>'; return; }
+  if (!file && !recordingBlob) { msg.innerHTML='<span class="msg-err">Upload a file or record from microphone</span>'; return; }
+
+  const fd = new FormData();
+  fd.append('name', name);
+  fd.append('role', document.getElementById('enroll-role').value);
+  if (file) {
+    fd.append('audio', file);
+  } else {
+    fd.append('audio', recordingBlob, name+'_recording.wav');
+    recordingBlob = null;
+    document.getElementById('rec-status').textContent = '';
+  }
+  const r = await fetch(API+'/api/enroll', {method:'POST', body:fd});
+  const d = await r.json();
+  msg.innerHTML = `<span class="msg-ok">✅ Utterance saved: ${d.file}</span>`;
+  document.getElementById('enroll-audio').value = '';
+  loadProfiles();
+}
+
+async function enrollSpeaker() {
+  const name = document.getElementById('enroll-name').value;
+  const msg = document.getElementById('enroll-msg');
+  if (!name) { msg.innerHTML='<span class="msg-err">Enter a name</span>'; return; }
+  msg.innerHTML = '<span class="msg-warn">⏳ Enrolling...</span>';
+  const fd = new FormData();
+  fd.append('name', name);
+  fd.append('role', document.getElementById('enroll-role').value);
+  const r = await fetch(API+'/api/enroll/commit', {method:'POST', body:fd});
+  const d = await r.json();
+  if (d.error) { msg.innerHTML = `<span class="msg-err">❌ ${d.error}</span>`; return; }
+  msg.innerHTML = `<span class="msg-ok">✅ Enrolled ${d.name} (id=${d.profile_id}, ${d.utterances} utterances)</span>`;
+  loadProfiles();
+}
+
+/* ── Admission ─────────────────────────────────────────────────── */
+
+async function verifyAttendee() {
+  let file = document.getElementById('admit-audio').files[0];
+  const msg = document.getElementById('admit-msg');
+  if (!file && !admitRecordingBlob) { msg.innerHTML='<span class="msg-err">Upload a file or record from microphone</span>'; return; }
+  msg.innerHTML = '<span class="msg-warn">⏳ Verifying...</span>';
+  const fd = new FormData();
+  if (file) {
+    fd.append('audio', file);
+  } else {
+    fd.append('audio', admitRecordingBlob, 'admit_recording.wav');
+    admitRecordingBlob = null;
+    document.getElementById('admit-rec-status').textContent = '';
+  }
+  const r = await fetch(API+'/api/admit', {method:'POST', body:fd});
+  const d = await r.json();
+  if (d.status === 'admitted') {
+    msg.innerHTML = `<span class="msg-ok">✅ Admitted as ${d.name} (sim: ${d.scores?.verify?.toFixed(4)})</span>`;
+  } else if (d.status === 'spoofed') {
+    msg.innerHTML = '<span class="msg-err">❌ Spoofed — rejected</span>';
+  } else {
+    msg.innerHTML = '<span class="msg-warn">❌ Denied — voice not recognized</span>';
+  }
+  document.getElementById('admit-table').innerHTML =
+    `<tr><td>${d.name||'Unknown'}</td><td><span class="status ${d.status==='admitted'?'status-ok':'status-err'}">${d.status.toUpperCase()}</span></td><td>${d.scores?.verify?.toFixed(4)||'N/A'}</td></tr>`;
+  document.getElementById('admit-audio').value = '';
+}
+
+/* ── Meeting ───────────────────────────────────────────────────── */
+
+async function processMeeting() {
+  let file = document.getElementById('meeting-audio').files[0];
+  const msg = document.getElementById('meeting-msg');
+  if (!file && !meetRecordingBlob) { msg.innerHTML='<span class="msg-err">Upload a file or record from microphone</span>'; return; }
+  const btn = document.getElementById('process-btn');
+  btn.disabled = true;
+
+  const stages = document.getElementById('progress-stages');
+  const barContainer = document.getElementById('progress-bar-container');
+  const barFill = document.getElementById('progress-fill');
+  barContainer.style.display = 'block';
+  barFill.style.width = '5%';
+  stages.innerHTML = '<li class="active">Starting pipeline...</li>';
+  msg.innerHTML = '<span class="msg-warn">⏳ Processing meeting audio...</span>';
+
+  const fd = new FormData();
+  if (file) {
+    fd.append('audio', file);
+  } else {
+    fd.append('audio', meetRecordingBlob, 'live_meeting.wav');
+    meetRecordingBlob = null;
+    document.getElementById('meet-rec-status').textContent = '';
+  }
+  const r = await fetch(API+'/api/meeting/process', {method:'POST', body:fd});
+  const d = await r.json();
+  meetingId = d.meeting_id;
+
+  if (d.progress) {
+    const total = Math.max(d.progress.length, 6);
+    stages.innerHTML = d.progress.map((s,i) => {
+      const pct = Math.round(((i+1)/total)*100);
+      barFill.style.width = pct+'%';
+      return `<li class="done">${s}</li>`;
+    }).join('');
+  } else {
+    stages.innerHTML = '<li class="done">VAD ✓</li><li class="done">ASR ✓</li><li class="done">Diarization ✓</li><li class="done">Name Mapping ✓</li><li class="done">Merge ✓</li>';
+  }
+  barFill.style.width = '100%';
+
+  msg.innerHTML = `<span class="msg-ok">✅ Meeting ${d.meeting_id}: ${d.utterances} utterances</span>`;
+  document.getElementById('meeting-id-label').innerText = ` (${d.meeting_id})`;
+  document.getElementById('intel-mid').value = d.meeting_id;
+  document.getElementById('transcript-card').style.display = 'block';
+  document.getElementById('transcript-table').innerHTML = d.transcript.map(u =>
+    `<tr><td><strong>${u.speaker}</strong></td><td>${u.start?.toFixed(1)}s</td><td>${u.text}</td></tr>`
+  ).join('');
+  btn.disabled = false;
+  document.getElementById('meeting-audio').value = '';
+}
+
+/* ── Intelligence ───────────────────────────────────────────────── */
+
+async function genSummary() {
+  const mid = document.getElementById('intel-mid').value;
+  if (!mid) return;
+  const out = document.getElementById('summary-output');
+  out.innerHTML = '<span class="msg-warn">⏳ Generating...</span>';
+  const fd = new FormData(); fd.append('meeting_id', mid);
+  const r = await fetch(API+'/api/intelligence/summary', {method:'POST', body:fd});
+  const d = await r.json();
+  if (d.error) { out.innerHTML = `<span class="msg-err">❌ ${d.error}</span>`; return; }
+  out.innerHTML = d.summary.replace(/\n/g,'<br>');
+}
+
+async function genReport() {
+  const mid = document.getElementById('intel-mid').value;
+  const att = document.getElementById('report-attendee').value;
+  if (!mid || !att) return;
+  const out = document.getElementById('report-output');
+  out.innerHTML = '<span class="msg-warn">⏳ Generating...</span>';
+  const fd = new FormData(); fd.append('meeting_id', mid); fd.append('attendee', att);
+  const r = await fetch(API+'/api/intelligence/report', {method:'POST', body:fd});
+  const d = await r.json();
+  if (d.error) { out.innerHTML = `<span class="msg-err">❌ ${d.error}</span>`; return; }
+  out.innerHTML = d.report.replace(/\n/g,'<br>');
+}
+
+async function askQuestion() {
+  const mid = document.getElementById('intel-mid').value;
+  const q = document.getElementById('qa-question').value;
+  if (!mid || !q) return;
+  const chat = document.getElementById('qa-chat');
+  chat.innerHTML += `<div class="chat-msg chat-user"><strong>You:</strong> ${q}</div>`;
+  const fd = new FormData(); fd.append('meeting_id', mid); fd.append('question', q);
+  const r = await fetch(API+'/api/intelligence/qa', {method:'POST', body:fd});
+  const d = await r.json();
+  if (d.error) { chat.innerHTML += `<div class="chat-msg chat-bot"><span class="msg-err">${d.error}</span></div>`; return; }
+  let html = `<div class="chat-msg chat-bot"><strong>Assistant:</strong> ${d.answer.replace(/\n/g,'<br>')}`;
+  if (d.sources && d.sources.length) {
+    html += '<div class="chat-sources">Sources: ' + d.sources.map(s => `[${s.speaker} @ ${s.start_time?.toFixed(0)}s]`).join(', ') + '</div>';
+  }
+  html += '</div>';
+  chat.innerHTML += html;
+  document.getElementById('qa-question').value = '';
+}
+
+loadProfiles();
+</script>
+</body>
+</html>

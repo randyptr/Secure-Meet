@@ -79,7 +79,7 @@ input[type=file]{padding:5px 8px;font-size:13px}
         <label>Role</label>
         <input id="enroll-role" placeholder="e.g. Manager">
         <label>Voice Sample</label>
-        <input type="file" id="enroll-audio" accept=".wav,.mp3">
+        <input type="file" id="enroll-audio" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*">
         <div style="text-align:center;color:#484f58;margin:8px 0">— or —</div>
         <button id="rec-btn" onclick="toggleRecording()">🎤 Record from Microphone</button>
         <div id="rec-status"></div>
@@ -104,7 +104,7 @@ input[type=file]{padding:5px 8px;font-size:13px}
     <div class="col">
       <div class="card">
         <h3>Verify Attendee</h3>
-        <input type="file" id="admit-audio" accept=".wav,.mp3">
+        <input type="file" id="admit-audio" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*">
         <div style="text-align:center;color:#484f58;margin:8px 0">— or —</div>
         <button id="admit-rec-btn" onclick="toggleAdmitRecording()">🎤 Record from Microphone</button>
         <div id="admit-rec-status"></div>
@@ -126,7 +126,7 @@ input[type=file]{padding:5px 8px;font-size:13px}
 <div id="panel-meeting" class="panel">
   <div class="card">
     <h3>Process Meeting</h3>
-    <input type="file" id="meeting-audio" accept=".wav,.mp3">
+    <input type="file" id="meeting-audio" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*">
     <div style="text-align:center;color:#484f58;margin:8px 0">— or —</div>
     <button id="meet-rec-btn" onclick="toggleMeetRecording()">🎤 Record from Microphone (Live Demo)</button>
     <div id="meet-rec-status"></div>

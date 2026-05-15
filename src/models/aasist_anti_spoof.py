@@ -49,8 +49,7 @@ class AASISTAntiSpoofDetector:
             audio = librosa.resample(audio, orig_sr=sr, target_sr=16000)
 
         if len(audio) > self.nb_samp:
-            start = (len(audio) - self.nb_samp) // 2
-            audio = audio[start:start + self.nb_samp]
+            audio = audio[:self.nb_samp]
         elif len(audio) < self.nb_samp:
             audio = np.pad(audio, (0, self.nb_samp - len(audio)))
 

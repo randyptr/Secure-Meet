@@ -19,7 +19,7 @@ from src.db.database import init_db, get_all_speaker_profiles, delete_speaker_pr
 from src.utils.audio_io import load_audio, save_audio
 from src.utils.reset import clear_session
 
-print("  SSL Anti-Spoofing (XLSR)..."); _get_detector()
+print("  AASIST Anti-Spoofing..."); _get_detector()
 print("  ECAPA-TDNN..."); _get_verifier()
 print("  VAD..."); _get_vad()
 print("  Whisper..."); _get_asr()

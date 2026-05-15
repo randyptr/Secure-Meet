@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 .DS_Store
 .env
+.claude
 
 # Large model weights (too big for GitHub)
 ssl_antispoofing/Best_LA_model_for_DF.pth

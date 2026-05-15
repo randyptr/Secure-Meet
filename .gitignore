@@ -5,6 +5,7 @@ __pycache__/
 .env
 .claude
 
+antispoofing_eval_samples
 # Large model weights (too big for GitHub)
 ssl_antispoofing/Best_LA_model_for_DF.pth
 ssl_antispoofing/LA_model.pth

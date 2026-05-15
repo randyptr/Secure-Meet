@@ -20,7 +20,7 @@ class Diarizer:
         auth_token = os.environ.get("HF_TOKEN", True)
         self.pipeline = SpeakerDiarization.from_pretrained(
             DIARIZATION_MODEL,
-            use_auth_token=auth_token,
+            token=auth_token,
         )
         logger.info("pyannote diarization loaded on %s", device)
 

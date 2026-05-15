@@ -11,9 +11,10 @@ ENROLLMENT_DURATION = 5.0       # seconds per utterance
 ADMISSION_DURATION = 5.0        # seconds
 MAX_VERIFY_RETRIES = 3
 
-# ── Anti-spoofing (SSL XLSR + AASIST) ──────────────────────────────
-ANTI_SPOOF_WEIGHTS = Path("./ssl_antispoofing/Best_LA_model_for_DF.pth")
-ANTI_SPOOF_THRESHOLD = 0.5      # score > threshold = bona fide
+# ── Anti-spoofing (AASIST raw-waveform) ────────────────────────────
+AASIST_CONFIG = Path("./aasist/AASIST.conf")
+AASIST_WEIGHTS = Path("./aasist/weights/AASIST.pth")
+ANTI_SPOOF_THRESHOLD = 0.5      # softmax(bona_fide) > threshold = bona fide
 
 # ── Speaker Verification ───────────────────────────────────────────
 VERIFY_MODEL = "speechbrain/spkrec-ecapa-voxceleb"

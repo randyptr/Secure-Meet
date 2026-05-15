@@ -233,7 +233,7 @@ async function toggleRecording() {
     document.getElementById('rec-btn').textContent = '⏹ Stop Recording';
     document.getElementById('rec-status').textContent = '🔴 Recording... click Stop when done';
   } catch(e) {
-    document.getElementById('rec-status').textContent = '❌ Microphone access denied';
+    document.getElementById('rec-status').textContent = '❌ ' + (e.name || 'Error') + ': ' + (e.message || 'Microphone access denied. Allow microphone in browser settings, or use File Upload instead.');
   }
 }
 

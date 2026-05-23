@@ -16,12 +16,12 @@ AASIST_CONFIG = Path("./aasist/AASIST.conf")
 AASIST_WEIGHTS = Path("./aasist/weights/AASIST.pth")
 ANTI_SPOOF_THRESHOLD = 0.5      # softmax(bona_fide) > threshold = bona fide
 
-# ── Speaker Verification ───────────────────────────────────────────
-VERIFY_MODEL = "speechbrain/spkrec-ecapa-voxceleb"
-VERIFY_THRESHOLD = 0.25         # cosine similarity
+# ── Speaker Verification (wespeaker — same model pyannote 4 uses) ──
+VERIFY_MODEL = "pyannote/wespeaker-voxceleb-resnet34-LM"
+VERIFY_THRESHOLD = 0.30         # cosine similarity (wespeaker 256-dim)
 
 # ── ASR ────────────────────────────────────────────────────────────
-WHISPER_MODEL = "medium"        # or "base" if CPU is too slow
+WHISPER_MODEL = "large-v3"      # or "medium" for faster, "base" for fastest
 USE_MLX_WHISPER = True          # set False to force CPU whisper
 
 # ── Diarization ────────────────────────────────────────────────────

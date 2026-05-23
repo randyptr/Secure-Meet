@@ -30,7 +30,13 @@ class ASR:
     def transcribe(self, audio_path):
         if self.backend == "mlx":
             import mlx_whisper
-            result = mlx_whisper.transcribe(audio_path)
+            mlx_model = f"mlx-community/whisper-{WHISPER_MODEL}-mlx"
+            result = mlx_whisper.transcribe(
+                audio_path,
+                path_or_hf_repo=mlx_model,
+                word_timestamps=True,
+                language="en",
+            )
             segments = result.get("segments", [])
             words = []
             for seg in segments:

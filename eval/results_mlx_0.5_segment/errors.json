@@ -1,0 +1,14 @@
+[
+  {
+    "session": "MTG_30860",
+    "error": "'DiarizeOutput' object has no attribute 'itertracks'"
+  },
+  {
+    "session": "MTG_30861",
+    "error": "'DiarizeOutput' object has no attribute 'itertracks'"
+  },
+  {
+    "session": "MTG_30862",
+    "error": "'DiarizeOutput' object has no attribute 'itertracks'"
+  }
+]

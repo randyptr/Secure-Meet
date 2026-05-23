@@ -1,0 +1,824 @@
+1
+00:00:54,859 --> 00:00:55,819
+[Speaker 1] Okay. Okay.
+
+2
+00:00:55,871 --> 00:00:56,392
+[Speaker 2] Everybody ready?
+
+3
+00:00:57,087 --> 00:00:57,587
+[Speaker 1] I think so.
+
+4
+00:00:57,340 --> 00:01:03,377
+[Speaker 2] I think the first thing we do is introduce ourselves. That's a good plan. And misname
+
+5
+00:01:03,377 --> 00:01:06,557
+[Speaker 2] and what your function is. So maybe we start.
+
+6
+00:01:01,811 --> 00:01:02,091
+[Speaker 3] That's a good plan.
+
+7
+00:01:06,519 --> 00:01:13,000
+[Speaker 5] start with you. Yeah, my name is Francina and I'm a user interface. My role is the
+
+8
+00:01:13,000 --> 00:01:20,040
+[Speaker 5] main responsibility is user interface and my role is to design a television remote
+
+9
+00:01:20,040 --> 00:01:20,640
+[Speaker 5] control.
+
+10
+00:01:16,003 --> 00:01:16,362
+[Speaker 1] Mm -hmm.
+
+11
+00:01:20,930 --> 00:01:26,876
+[Speaker 3] Mm -hmm. Okay. And I'm a marketing person. I want to figure out how to sell them.
+
+12
+00:01:27,537 --> 00:01:30,376
+[Speaker 3] And your name is? My name is Eileen. Okay.
+
+13
+00:01:31,207 --> 00:01:37,528
+[Speaker 4] I'm Janavi. My role is industrial designer and my responsibilities are
+
+14
+00:01:39,048 --> 00:01:45,688
+[Speaker 4] deal with the technical functional designs and specifications of user interface and
+
+15
+00:01:45,688 --> 00:01:47,087
+[Speaker 4] dealing with user interface design.
+
+16
+00:01:47,727 --> 00:01:53,147
+[Speaker 2] Very good and as you already know I'm Betsy, I'm the project manager for today. So
+
+17
+00:01:53,147 --> 00:01:58,908
+[Speaker 2] why don't we look at the presentation to see what we really are supposed to do. Okay.
+
+18
+00:02:02,275 --> 00:02:09,074
+[Speaker 2] Yes, opening, acquaintance, tool training. Well, the tools, I think we already, I
+
+19
+00:02:09,074 --> 00:02:15,215
+[Speaker 2] guess the tool is really the computer, as far as I can see. Each of us will get instructions
+
+20
+00:02:15,215 --> 00:02:20,155
+[Speaker 2] and we'll take it from their project plan. That falls under the same heading pretty
+
+21
+00:02:20,155 --> 00:02:24,814
+[Speaker 2] much. I don't think we have any great discussion at this point.
+
+22
+00:02:25,426 --> 00:02:25,706
+[Speaker 1] No.
+
+23
+00:02:25,461 --> 00:02:25,741
+[Speaker 2] No.
+
+24
+00:02:29,359 --> 00:02:36,038
+[Speaker 2] Here is what this thing should be, this thing we are going to design. It's a new remote
+
+25
+00:02:36,038 --> 00:02:41,965
+[Speaker 2] control. should be original, trendy and of course user -friendly.
+
+26
+00:02:45,069 --> 00:02:46,610
+[Speaker 1] So maybe you want to make some notes of that.
+
+27
+00:03:14,905 --> 00:03:16,685
+[Speaker 1] Okay? All right.
+
+28
+00:03:16,861 --> 00:03:21,021
+[Speaker 2] Here is what the functional design is supposed to achieve.
+
+29
+00:03:23,628 --> 00:03:28,149
+[Speaker 2] That is, it's going to be individual work and then at the meeting we'll discuss what
+
+30
+00:03:28,149 --> 00:03:34,968
+[Speaker 2] we have come up with. The same goes for the conceptual design. There will be individual
+
+31
+00:03:34,968 --> 00:03:37,688
+[Speaker 2] work and then discussion afterwards.
+
+32
+00:03:39,271 --> 00:03:41,812
+[Speaker 2] detailed design. Same thing basically.
+
+33
+00:03:40,656 --> 00:03:45,097
+[Speaker 3] Same thing. Thank you. Three different types of design that we're going to be...
+
+34
+00:03:45,004 --> 00:03:45,685
+[Speaker 1] be concerned with.
+
+35
+00:03:45,836 --> 00:03:46,276
+[Speaker 3] Mm -hmm.
+
+36
+00:03:46,978 --> 00:03:47,157
+[Speaker 1] Mm -hmm.
+
+37
+00:03:56,028 --> 00:03:57,729
+[Speaker 1] Functional, conceptual.
+
+38
+00:04:03,807 --> 00:04:04,907
+[Speaker 1] I can't write, miss this thing.
+
+39
+00:04:08,229 --> 00:04:09,229
+[Speaker 3] Maybe we should redesign it.
+
+40
+00:04:11,638 --> 00:04:15,617
+[Speaker 3] Yes. After we finish the remote control, we'll get to that. Yeah, okay.
+
+41
+00:04:17,189 --> 00:04:17,550
+[Speaker 2] Alright.
+
+42
+00:04:19,889 --> 00:04:24,009
+[Speaker 2] Then tool training, try out the whiteboard, participants can draw their favorite animal.
+
+43
+00:04:24,290 --> 00:04:29,949
+[Speaker 2] Does anybody want to go and see how the whiteboard works? So that in case we have
+
+44
+00:04:29,949 --> 00:04:32,350
+[Speaker 2] to in the next meeting present something on the whiteboard.
+
+45
+00:04:34,555 --> 00:04:35,535
+[Speaker 2] You want to go, Eileen?
+
+46
+00:04:36,124 --> 00:04:37,303
+[Speaker 3] Okay, I'll see what I can do.
+
+47
+00:04:37,524 --> 00:04:38,024
+[Speaker 2] Whether you...
+
+48
+00:04:38,401 --> 00:04:43,221
+[Speaker 3] Without hanging yourself. See if I remember how to draw a kitty cat or a rabbit or
+
+49
+00:04:43,221 --> 00:04:43,461
+[Speaker 3] something.
+
+50
+00:04:38,588 --> 00:04:39,468
+[Speaker 2] Without hanging yourself.
+
+51
+00:04:47,987 --> 00:04:51,206
+[Speaker 2] And remember you have to press so it works. So that it will record, okay.
+
+52
+00:04:49,826 --> 00:04:50,826
+[Speaker 3] So that it will record.
+
+53
+00:04:53,877 --> 00:04:57,396
+[Speaker 1] traditional kitty cat.
+
+54
+00:05:11,088 --> 00:05:12,309
+[Speaker 3] I have a very fat cat.
+
+55
+00:05:15,269 --> 00:05:18,288
+[Speaker 3] And it likes to sit like that. Okay. Okay.
+
+56
+00:05:20,437 --> 00:05:25,898
+[Speaker 2] And you're Francine, right? Yes, I'm Francine. Would you like just to see how it feels
+
+57
+00:05:25,898 --> 00:05:27,218
+[Speaker 2] so that you have a little idea?
+
+58
+00:05:22,074 --> 00:05:23,214
+[Speaker 3] Yes, I'm dancing now.
+
+59
+00:05:24,048 --> 00:05:24,509
+[Speaker 1] Yes.
+
+60
+00:05:28,673 --> 00:05:30,473
+[Speaker 3] Am I supposed to wipe off that? No, no.
+
+61
+00:05:28,807 --> 00:05:31,336
+[Speaker 2] Am I supposed to watch? No, no, that's okay.
+
+62
+00:05:33,415 --> 00:05:35,314
+[Speaker 2] I don't know. We'll get to that later.
+
+63
+00:05:35,355 --> 00:05:37,882
+[Speaker 1] Okay. Richard Edge
+
+64
+00:05:47,607 --> 00:05:48,927
+[Speaker 1] I'm going to draw a snake.
+
+65
+00:05:55,976 --> 00:06:00,576
+[Speaker 1] I hope the kitty can
+
+66
+00:05:56,932 --> 00:06:02,033
+[Speaker 3] I hope the kitty cat is hungry because I don't like snakes.
+
+67
+00:06:01,831 --> 00:06:02,312
+[Speaker 1] Snakes.
+
+68
+00:06:07,148 --> 00:06:11,408
+[Speaker 2] Here's a project finance, which of course we all have to think about when we design
+
+69
+00:06:11,408 --> 00:06:15,567
+[Speaker 2] this thing. Selling price is supposed to be 25 euro.
+
+70
+00:06:17,120 --> 00:06:20,961
+[Speaker 2] profit aim for the company is 50 million euro
+
+71
+00:06:17,374 --> 00:06:17,793
+[Speaker 3] Prof.
+
+72
+00:06:22,656 --> 00:06:25,516
+[Speaker 2] The market range unlimited, meaning international.
+
+73
+00:06:26,384 --> 00:06:26,704
+[Speaker 3] Okay.
+
+74
+00:06:27,194 --> 00:06:33,334
+[Speaker 2] and the production cost should not exceed, hopefully should be less than 1250 euro.
+
+75
+00:06:35,160 --> 00:06:38,180
+[Speaker 3] Okay, that should keep everybody on their toes and challenged.
+
+76
+00:06:38,872 --> 00:06:39,072
+[Speaker 1] Mm -hmm.
+
+77
+00:06:40,071 --> 00:06:40,511
+[Speaker 3] off it
+
+78
+00:06:43,279 --> 00:06:44,579
+[Speaker 3] So these are all...
+
+79
+00:06:43,699 --> 00:06:48,939
+[Speaker 2] So these are all things of course to remember with the budget and when you design
+
+80
+00:06:48,939 --> 00:06:51,778
+[Speaker 2] to materials cost.
+
+81
+00:06:51,934 --> 00:06:52,153
+[Speaker 1] etc.
+
+82
+00:06:59,055 --> 00:07:01,055
+[Speaker 1] Now, the discussion I...
+
+83
+00:07:00,877 --> 00:07:07,257
+[Speaker 2] I guess is does any one of you have experience with remote control?
+
+84
+00:07:08,572 --> 00:07:09,252
+[Speaker 4] Yeah, of course.
+
+85
+00:07:08,843 --> 00:07:12,202
+[Speaker 2] Yeah, of course. Because we use them, right, every day.
+
+86
+00:07:09,872 --> 00:07:10,711
+[Speaker 1] Because we use them.
+
+87
+00:07:16,452 --> 00:07:21,653
+[Speaker 2] Now, having used the remote control for years, does anybody already have like an idea,
+
+88
+00:07:21,833 --> 00:07:26,132
+[Speaker 2] like things you didn't like with it, things you would like to change, things you would
+
+89
+00:07:26,132 --> 00:07:28,752
+[Speaker 2] like to improve with this thing? Any first ideas?
+
+90
+00:07:30,307 --> 00:07:37,168
+[Speaker 2] Would you like it to be smaller, bigger, have more buttons on it, or maybe clearly
+
+91
+00:07:37,168 --> 00:07:40,408
+[Speaker 2] better marked buttons, you know, things like that?
+
+92
+00:07:33,834 --> 00:07:34,454
+[Speaker 5] Have more...
+
+93
+00:07:41,276 --> 00:07:41,596
+[Speaker 2] Yes.
+
+94
+00:07:41,326 --> 00:07:44,547
+[Speaker 5] Yes, I feel that all the remote should be very compact.
+
+95
+00:07:45,072 --> 00:07:46,432
+[Speaker 2] small right those which
+
+96
+00:07:45,411 --> 00:07:51,971
+[Speaker 5] right those which we get here nowadays it's very long and and it should have multi
+
+97
+00:07:51,971 --> 00:07:57,711
+[Speaker 5] -purpose like the remote control which we use for TV it should it should be used for
+
+98
+00:07:57,711 --> 00:08:04,110
+[Speaker 5] some other purpose also like controlling the temperature inside the house or for air
+
+99
+00:08:04,110 --> 00:08:06,271
+[Speaker 5] conditioners or for heating system
+
+100
+00:08:01,627 --> 00:08:01,827
+[Speaker 2] temporary
+
+101
+00:08:06,639 --> 00:08:14,199
+[Speaker 2] So it should be a multifunctional gadget that would control all your household machines
+
+102
+00:08:14,199 --> 00:08:15,259
+[Speaker 2] basically. Yeah, exactly.
+
+103
+00:08:08,343 --> 00:08:10,177
+[Speaker 5] Yes. that would
+
+104
+00:08:12,411 --> 00:08:15,430
+[Speaker 5] machines basically yeah exactly
+
+105
+00:08:17,000 --> 00:08:20,560
+[Speaker 3] at 12 .50 euros per.
+
+106
+00:08:22,500 --> 00:08:26,641
+[Speaker 3] Well? Well, who knows? If we get a really good designer, maybe we can do that.
+
+107
+00:08:22,670 --> 00:08:23,211
+[Speaker 1] Well...
+
+108
+00:08:28,036 --> 00:08:31,857
+[Speaker 3] We certainly can try to, I agree with her, that to market something successfully,
+
+109
+00:08:31,956 --> 00:08:33,116
+[Speaker 3] it should do some more things.
+
+110
+00:08:32,965 --> 00:08:37,605
+[Speaker 2] It should be something new. It should do something different than just what we have.
+
+111
+00:08:37,825 --> 00:08:40,725
+[Speaker 2] Now, of course, the other thing to think there is maybe the design.
+
+112
+00:08:37,200 --> 00:08:37,659
+[Speaker 3] what we have.
+
+113
+00:08:40,929 --> 00:08:44,870
+[Speaker 5] yeah design should be yeah it should be different all the almost like trend you know
+
+114
+00:08:44,870 --> 00:08:45,009
+[Speaker 5] like early
+
+115
+00:08:44,101 --> 00:08:47,822
+[Speaker 2] like trendy you know like earlier we saw maybe it should be something trendy you know
+
+116
+00:08:47,822 --> 00:08:55,782
+[Speaker 2] maybe different colors or materials also or you know um so yeah shapes right you know
+
+117
+00:08:55,782 --> 00:08:58,581
+[Speaker 2] like kidney shaped feels better in your hand or something you know
+
+118
+00:08:47,730 --> 00:08:48,850
+[Speaker 5] You know, maybe you shouldn't.
+
+119
+00:08:48,844 --> 00:08:49,244
+[Speaker 1] different
+
+120
+00:08:49,602 --> 00:08:49,903
+[Speaker 5] collar
+
+121
+00:08:49,923 --> 00:08:50,443
+[Speaker 3] or
+
+122
+00:08:50,633 --> 00:08:50,993
+[Speaker 5] material
+
+123
+00:08:50,937 --> 00:08:52,517
+[Speaker 3] or you know
+
+124
+00:08:56,909 --> 00:09:02,509
+[Speaker 3] better in your hand or something. Okay, friendly shape. Yeah. That would help. I think
+
+125
+00:09:02,509 --> 00:09:08,269
+[Speaker 3] another thing that would help is if it beeps when you clap because I think one of
+
+126
+00:09:08,269 --> 00:09:11,629
+[Speaker 3] the big things that happens is people lose them. They can't find it. That's true.
+
+127
+00:09:04,032 --> 00:09:04,251
+[Speaker 2] Yes.
+
+128
+00:09:12,384 --> 00:09:17,264
+[Speaker 2] That is true because they put the newspaper or they put it behind a plant or, you
+
+129
+00:09:17,264 --> 00:09:21,945
+[Speaker 2] know, whatever. And suddenly the phone rings and they want to turn the TV off. And
+
+130
+00:09:21,945 --> 00:09:29,784
+[Speaker 2] they say, where the hell is my remote control? Yeah. Or if it's really in a dark spot
+
+131
+00:09:29,784 --> 00:09:36,205
+[Speaker 2] that it gives out a sound or a signal. So it should either beep or a light should...
+
+132
+00:09:25,969 --> 00:09:26,908
+[Speaker 1] Well, or yeah, or...
+
+133
+00:09:31,942 --> 00:09:36,043
+[Speaker 3] sound or a signal or something like that. So it should either beep or a light should
+
+134
+00:09:36,043 --> 00:09:36,322
+[Speaker 3] blink.
+
+135
+00:09:36,600 --> 00:09:41,240
+[Speaker 2] If lost, signal, throw a signal, you know.
+
+136
+00:09:36,634 --> 00:09:37,693
+[Speaker 3] If lost...
+
+137
+00:09:38,878 --> 00:09:43,398
+[Speaker 4] signal, throw a signal, you know. Yeah, maybe it should have a light so that we can
+
+138
+00:09:43,398 --> 00:09:45,238
+[Speaker 4] just recognize where it is.
+
+139
+00:09:45,561 --> 00:09:49,880
+[Speaker 2] Exactly, I mean, just that's why I say I'm just saying throw signal meaning just whether
+
+140
+00:09:49,880 --> 00:09:52,260
+[Speaker 2] it's a beep or whether a light or a light.
+
+141
+00:09:45,577 --> 00:09:47,817
+[Speaker 4] Exactly. I mean, just that's what I say.
+
+142
+00:09:50,927 --> 00:09:57,966
+[Speaker 3] whether a light or a light. Do you think a good clue for that is that it would respond
+
+143
+00:09:57,966 --> 00:10:04,106
+[Speaker 3] to a clap, or it would respond to your voice, or it would respond... What should you
+
+144
+00:10:04,106 --> 00:10:05,486
+[Speaker 3] have to do to make it beep or blink?
+
+145
+00:10:05,575 --> 00:10:10,794
+[Speaker 2] Okay, my idea is maybe that the minute it's really hidden, in other words, if it's
+
+146
+00:10:10,794 --> 00:10:17,095
+[Speaker 2] like in a dark spot, meaning, you know, like a newspaper is on top, a sweater is on
+
+147
+00:10:17,095 --> 00:10:24,565
+[Speaker 2] top or it's behind a plant. at that moment it's like what you call it the light sensors
+
+148
+00:10:24,565 --> 00:10:30,965
+[Speaker 2] you know. In that moment it has a sensor, it gets a certain darkness, it has a sensor
+
+149
+00:10:30,965 --> 00:10:35,365
+[Speaker 2] and it gives out a signal. Whether that be a light signal or a beep, I mean that we
+
+150
+00:10:35,365 --> 00:10:36,924
+[Speaker 2] can discuss that later you know.
+
+151
+00:10:25,470 --> 00:10:25,769
+[Speaker 3] Okay.
+
+152
+00:10:25,875 --> 00:10:28,857
+[Speaker 1] in that moment It gets a certain...
+
+153
+00:10:35,506 --> 00:10:38,883
+[Speaker 5] can discuss that later, you know. Yeah, and...
+
+154
+00:10:38,835 --> 00:10:39,355
+[Speaker 2] So the last
+
+155
+00:10:38,970 --> 00:10:41,029
+[Speaker 3] So the light sensor would activate the signal.
+
+156
+00:10:41,197 --> 00:10:44,937
+[Speaker 2] That's right. You know, that would be right. You have to have some kind of sensor.
+
+157
+00:10:45,238 --> 00:10:51,977
+[Speaker 2] And I think voice or clapping, that's not specific enough. I know there are the lamps
+
+158
+00:10:51,977 --> 00:10:56,618
+[Speaker 2] and stuff, you know, you can clap on and off. But I think they only work to a certain
+
+159
+00:10:56,618 --> 00:10:56,937
+[Speaker 2] degree.
+
+160
+00:10:52,888 --> 00:10:53,207
+[Speaker 3] can clap
+
+161
+00:10:58,022 --> 00:11:01,642
+[Speaker 3] But it could be someplace really obvious and you still wouldn't be able to find it.
+
+162
+00:11:03,927 --> 00:11:05,488
+[Speaker 2] What with? Well, because you're speaking.
+
+163
+00:11:04,029 --> 00:11:04,610
+[Speaker 1] What with...
+
+164
+00:11:05,110 --> 00:11:08,950
+[Speaker 3] Well, because you're silly, because people are silly. Oh, yeah, well, but then those
+
+165
+00:11:08,950 --> 00:11:09,629
+[Speaker 3] people became...
+
+166
+00:11:07,590 --> 00:11:10,289
+[Speaker 2] Oh, yeah, well, but then those people, we can't help everybody.
+
+167
+00:11:10,357 --> 00:11:14,577
+[Speaker 3] well if we're like on top of your bookcase and you usually kept it on the coffee table
+
+168
+00:11:14,577 --> 00:11:15,498
+[Speaker 3] um
+
+169
+00:11:17,596 --> 00:11:19,456
+[Speaker 3] You know, we have to move along.
+
+170
+00:11:18,052 --> 00:11:21,873
+[Speaker 2] We have to move along. Yeah, we have to move along. But I think we have some good
+
+171
+00:11:21,873 --> 00:11:23,692
+[Speaker 2] points to start with here.
+
+172
+00:11:22,136 --> 00:11:22,616
+[Speaker 3] good points
+
+173
+00:11:25,714 --> 00:11:30,573
+[Speaker 2] Okay, the next meeting will be in 30 minutes. I think you all... Did you get notices
+
+174
+00:11:30,573 --> 00:11:33,474
+[Speaker 2] on your computer for this? Okay, so you got the notice.
+
+175
+00:11:31,501 --> 00:11:32,142
+[Speaker 1] computer for this? Okay.
+
+176
+00:11:36,461 --> 00:11:42,461
+[Speaker 2] the working design, I guess that's the function, who is this, the industrial designer?
+
+177
+00:11:42,642 --> 00:11:43,782
+[Speaker 2] Yeah. That's you?
+
+178
+00:11:44,495 --> 00:11:46,475
+[Speaker 4] yeah it's functioning yeah exactly
+
+179
+00:11:46,706 --> 00:11:50,826
+[Speaker 2] Okay, so we're looking for a working design when we come back.
+
+180
+00:11:50,081 --> 00:11:55,442
+[Speaker 4] when we come back. Working design, yeah. It's mainly technical functional design.
+
+181
+00:11:54,029 --> 00:11:58,102
+[Speaker 2] Maybe to get... And then the technical function, you are the technical function, so
+
+182
+00:11:58,102 --> 00:12:02,923
+[Speaker 2] you are the working design. So you have a working design and then a functional design.
+
+183
+00:12:00,274 --> 00:12:00,854
+[Speaker 4] you have a working
+
+184
+00:12:04,307 --> 00:12:09,527
+[Speaker 2] And the marketing manager is coming up with some user requirements specification,
+
+185
+00:12:09,986 --> 00:12:15,447
+[Speaker 2] like friendliness and what we just discussed in general. That would be your idea.
+
+186
+00:12:15,586 --> 00:12:22,527
+[Speaker 2] And, of course, price. That the price is a good price. I mean, the price is given,
+
+187
+00:12:22,606 --> 00:12:24,447
+[Speaker 2] but that was...
+
+188
+00:12:21,216 --> 00:12:21,576
+[Speaker 3] Mm hmm.
+
+189
+00:12:25,114 --> 00:12:29,274
+[Speaker 3] We have to justify that price by having sufficient features to make it sell at that
+
+190
+00:12:29,274 --> 00:12:29,734
+[Speaker 3] price. That's right.
+
+191
+00:12:26,440 --> 00:12:26,639
+[Speaker 2] That's right.
+
+192
+00:12:29,499 --> 00:12:36,616
+[Speaker 2] That's right. And you will get specific instructions for that. I think that's the
+
+193
+00:12:36,616 --> 00:12:37,096
+[Speaker 2] end of the show.
+
+194
+00:12:36,927 --> 00:12:37,167
+[Speaker 1] the show.
+
+195
+00:12:44,587 --> 00:12:45,687
+[Speaker 1] So, um...
+
+196
+00:12:45,870 --> 00:12:55,169
+[Speaker 2] We have, well, we have two, three minutes. Any questions at this point or suggestions?
+
+197
+00:12:57,109 --> 00:13:04,048
+[Speaker 2] I think basically you will get instructions to work with and if you have any questions
+
+198
+00:13:04,048 --> 00:13:06,769
+[Speaker 2] I guess you can...
+
+199
+00:13:02,863 --> 00:13:03,383
+[Speaker 3] And if you have.
+
+200
+00:13:06,863 --> 00:13:12,222
+[Speaker 3] Okay, I think I have enough to think about for our next meeting. How about you people?
+
+201
+00:13:10,845 --> 00:13:11,164
+[Speaker 1] Mm -hmm.
+
+202
+00:13:11,368 --> 00:13:13,370
+[Speaker 2] How about you people? Yeah, you're going to have it.
+
+203
+00:13:13,443 --> 00:13:13,764
+[Speaker 4] Thank you.
+
+204
+00:13:15,451 --> 00:13:23,052
+[Speaker 2] Okay. All right. Well, then we see you in about 30 minutes and see what we can come
+
+205
+00:13:23,052 --> 00:13:25,392
+[Speaker 2] up with. Okay. Very good. Okay. Yes.
+
+206
+00:13:23,620 --> 00:13:24,379
+[Speaker 3] Okay, very good.
+

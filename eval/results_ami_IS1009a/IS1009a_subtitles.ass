@@ -1,0 +1,222 @@
+[Script Info]
+Title: SecureMeet Transcription
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Speaker 1,Arial,28,&H0000FF00,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,20,20,30,1
+Style: Speaker 2,Arial,28,&H00FFBF00,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,20,20,30,1
+Style: Speaker 3,Arial,28,&H004763FF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,20,20,30,1
+Style: Speaker 4,Arial,28,&H0000D7FF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,20,20,30,1
+Style: Speaker 5,Arial,28,&H00B469FF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,20,20,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:54.86,0:00:55.82,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Okay. Okay.
+Dialogue: 0,0:00:55.87,0:00:56.39,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Everybody ready?
+Dialogue: 0,0:00:57.09,0:00:57.59,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} I think so.
+Dialogue: 0,0:00:57.34,0:01:03.38,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} I think the first thing we do is introduce ourselves. That's a good plan. And misname
+Dialogue: 0,0:01:03.38,0:01:06.56,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} and what your function is. So maybe we start.
+Dialogue: 0,0:01:01.81,0:01:02.09,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} That's a good plan.
+Dialogue: 0,0:01:06.52,0:01:13.00,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} start with you. Yeah, my name is Francina and I'm a user interface. My role is the
+Dialogue: 0,0:01:13.00,0:01:20.04,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} main responsibility is user interface and my role is to design a television remote
+Dialogue: 0,0:01:20.04,0:01:20.64,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} control.
+Dialogue: 0,0:01:16.00,0:01:16.36,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Mm -hmm.
+Dialogue: 0,0:01:20.93,0:01:26.88,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Mm -hmm. Okay. And I'm a marketing person. I want to figure out how to sell them.
+Dialogue: 0,0:01:27.54,0:01:30.38,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} And your name is? My name is Eileen. Okay.
+Dialogue: 0,0:01:31.21,0:01:37.53,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} I'm Janavi. My role is industrial designer and my responsibilities are
+Dialogue: 0,0:01:39.05,0:01:45.69,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} deal with the technical functional designs and specifications of user interface and
+Dialogue: 0,0:01:45.69,0:01:47.09,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} dealing with user interface design.
+Dialogue: 0,0:01:47.73,0:01:53.15,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Very good and as you already know I'm Betsy, I'm the project manager for today. So
+Dialogue: 0,0:01:53.15,0:01:58.91,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} why don't we look at the presentation to see what we really are supposed to do. Okay.
+Dialogue: 0,0:02:02.28,0:02:09.07,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Yes, opening, acquaintance, tool training. Well, the tools, I think we already, I
+Dialogue: 0,0:02:09.07,0:02:15.22,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} guess the tool is really the computer, as far as I can see. Each of us will get instructions
+Dialogue: 0,0:02:15.22,0:02:20.16,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} and we'll take it from their project plan. That falls under the same heading pretty
+Dialogue: 0,0:02:20.16,0:02:24.81,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} much. I don't think we have any great discussion at this point.
+Dialogue: 0,0:02:25.43,0:02:25.71,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} No.
+Dialogue: 0,0:02:25.46,0:02:25.74,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} No.
+Dialogue: 0,0:02:29.36,0:02:36.04,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Here is what this thing should be, this thing we are going to design. It's a new remote
+Dialogue: 0,0:02:36.04,0:02:41.97,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} control. should be original, trendy and of course user -friendly.
+Dialogue: 0,0:02:45.07,0:02:46.61,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} So maybe you want to make some notes of that.
+Dialogue: 0,0:03:14.91,0:03:16.69,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Okay? All right.
+Dialogue: 0,0:03:16.86,0:03:21.02,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Here is what the functional design is supposed to achieve.
+Dialogue: 0,0:03:23.63,0:03:28.15,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} That is, it's going to be individual work and then at the meeting we'll discuss what
+Dialogue: 0,0:03:28.15,0:03:34.97,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} we have come up with. The same goes for the conceptual design. There will be individual
+Dialogue: 0,0:03:34.97,0:03:37.69,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} work and then discussion afterwards.
+Dialogue: 0,0:03:39.27,0:03:41.81,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} detailed design. Same thing basically.
+Dialogue: 0,0:03:40.66,0:03:45.10,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Same thing. Thank you. Three different types of design that we're going to be...
+Dialogue: 0,0:03:45.00,0:03:45.69,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} be concerned with.
+Dialogue: 0,0:03:45.84,0:03:46.28,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Mm -hmm.
+Dialogue: 0,0:03:46.98,0:03:47.16,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Mm -hmm.
+Dialogue: 0,0:03:56.03,0:03:57.73,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Functional, conceptual.
+Dialogue: 0,0:04:03.81,0:04:04.91,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} I can't write, miss this thing.
+Dialogue: 0,0:04:08.23,0:04:09.23,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Maybe we should redesign it.
+Dialogue: 0,0:04:11.64,0:04:15.62,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Yes. After we finish the remote control, we'll get to that. Yeah, okay.
+Dialogue: 0,0:04:17.19,0:04:17.55,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Alright.
+Dialogue: 0,0:04:19.89,0:04:24.01,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Then tool training, try out the whiteboard, participants can draw their favorite animal.
+Dialogue: 0,0:04:24.29,0:04:29.95,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Does anybody want to go and see how the whiteboard works? So that in case we have
+Dialogue: 0,0:04:29.95,0:04:32.35,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} to in the next meeting present something on the whiteboard.
+Dialogue: 0,0:04:34.56,0:04:35.54,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} You want to go, Eileen?
+Dialogue: 0,0:04:36.12,0:04:37.30,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Okay, I'll see what I can do.
+Dialogue: 0,0:04:37.52,0:04:38.02,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Whether you...
+Dialogue: 0,0:04:38.40,0:04:43.22,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Without hanging yourself. See if I remember how to draw a kitty cat or a rabbit or
+Dialogue: 0,0:04:43.22,0:04:43.46,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} something.
+Dialogue: 0,0:04:38.59,0:04:39.47,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Without hanging yourself.
+Dialogue: 0,0:04:47.99,0:04:51.21,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} And remember you have to press so it works. So that it will record, okay.
+Dialogue: 0,0:04:49.83,0:04:50.83,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} So that it will record.
+Dialogue: 0,0:04:53.88,0:04:57.40,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} traditional kitty cat.
+Dialogue: 0,0:05:11.09,0:05:12.31,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} I have a very fat cat.
+Dialogue: 0,0:05:15.27,0:05:18.29,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} And it likes to sit like that. Okay. Okay.
+Dialogue: 0,0:05:20.44,0:05:25.90,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} And you're Francine, right? Yes, I'm Francine. Would you like just to see how it feels
+Dialogue: 0,0:05:25.90,0:05:27.22,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} so that you have a little idea?
+Dialogue: 0,0:05:22.07,0:05:23.21,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Yes, I'm dancing now.
+Dialogue: 0,0:05:24.05,0:05:24.51,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Yes.
+Dialogue: 0,0:05:28.67,0:05:30.47,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Am I supposed to wipe off that? No, no.
+Dialogue: 0,0:05:28.81,0:05:31.34,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Am I supposed to watch? No, no, that's okay.
+Dialogue: 0,0:05:33.42,0:05:35.31,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} I don't know. We'll get to that later.
+Dialogue: 0,0:05:35.36,0:05:37.88,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Okay. Richard Edge
+Dialogue: 0,0:05:47.61,0:05:48.93,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} I'm going to draw a snake.
+Dialogue: 0,0:05:55.98,0:06:00.58,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} I hope the kitty can
+Dialogue: 0,0:05:56.93,0:06:02.03,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} I hope the kitty cat is hungry because I don't like snakes.
+Dialogue: 0,0:06:01.83,0:06:02.31,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Snakes.
+Dialogue: 0,0:06:07.15,0:06:11.41,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Here's a project finance, which of course we all have to think about when we design
+Dialogue: 0,0:06:11.41,0:06:15.57,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} this thing. Selling price is supposed to be 25 euro.
+Dialogue: 0,0:06:17.12,0:06:20.96,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} profit aim for the company is 50 million euro
+Dialogue: 0,0:06:17.37,0:06:17.79,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Prof.
+Dialogue: 0,0:06:22.66,0:06:25.52,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} The market range unlimited, meaning international.
+Dialogue: 0,0:06:26.38,0:06:26.70,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Okay.
+Dialogue: 0,0:06:27.19,0:06:33.33,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} and the production cost should not exceed, hopefully should be less than 1250 euro.
+Dialogue: 0,0:06:35.16,0:06:38.18,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Okay, that should keep everybody on their toes and challenged.
+Dialogue: 0,0:06:38.87,0:06:39.07,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Mm -hmm.
+Dialogue: 0,0:06:40.07,0:06:40.51,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} off it
+Dialogue: 0,0:06:43.28,0:06:44.58,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} So these are all...
+Dialogue: 0,0:06:43.70,0:06:48.94,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} So these are all things of course to remember with the budget and when you design
+Dialogue: 0,0:06:48.94,0:06:51.78,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} to materials cost.
+Dialogue: 0,0:06:51.93,0:06:52.15,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} etc.
+Dialogue: 0,0:06:59.06,0:07:01.06,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Now, the discussion I...
+Dialogue: 0,0:07:00.88,0:07:07.26,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} I guess is does any one of you have experience with remote control?
+Dialogue: 0,0:07:08.57,0:07:09.25,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} Yeah, of course.
+Dialogue: 0,0:07:08.84,0:07:12.20,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Yeah, of course. Because we use them, right, every day.
+Dialogue: 0,0:07:09.87,0:07:10.71,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Because we use them.
+Dialogue: 0,0:07:16.45,0:07:21.65,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Now, having used the remote control for years, does anybody already have like an idea,
+Dialogue: 0,0:07:21.83,0:07:26.13,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} like things you didn't like with it, things you would like to change, things you would
+Dialogue: 0,0:07:26.13,0:07:28.75,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} like to improve with this thing? Any first ideas?
+Dialogue: 0,0:07:30.31,0:07:37.17,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Would you like it to be smaller, bigger, have more buttons on it, or maybe clearly
+Dialogue: 0,0:07:37.17,0:07:40.41,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} better marked buttons, you know, things like that?
+Dialogue: 0,0:07:33.83,0:07:34.45,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} Have more...
+Dialogue: 0,0:07:41.28,0:07:41.60,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Yes.
+Dialogue: 0,0:07:41.33,0:07:44.55,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} Yes, I feel that all the remote should be very compact.
+Dialogue: 0,0:07:45.07,0:07:46.43,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} small right those which
+Dialogue: 0,0:07:45.41,0:07:51.97,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} right those which we get here nowadays it's very long and and it should have multi
+Dialogue: 0,0:07:51.97,0:07:57.71,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} -purpose like the remote control which we use for TV it should it should be used for
+Dialogue: 0,0:07:57.71,0:08:04.11,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} some other purpose also like controlling the temperature inside the house or for air
+Dialogue: 0,0:08:04.11,0:08:06.27,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} conditioners or for heating system
+Dialogue: 0,0:08:01.63,0:08:01.83,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} temporary
+Dialogue: 0,0:08:06.64,0:08:14.20,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} So it should be a multifunctional gadget that would control all your household machines
+Dialogue: 0,0:08:14.20,0:08:15.26,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} basically. Yeah, exactly.
+Dialogue: 0,0:08:08.34,0:08:10.18,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} Yes. that would
+Dialogue: 0,0:08:12.41,0:08:15.43,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} machines basically yeah exactly
+Dialogue: 0,0:08:17.00,0:08:20.56,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} at 12 .50 euros per.
+Dialogue: 0,0:08:22.50,0:08:26.64,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Well? Well, who knows? If we get a really good designer, maybe we can do that.
+Dialogue: 0,0:08:22.67,0:08:23.21,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Well...
+Dialogue: 0,0:08:28.04,0:08:31.86,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} We certainly can try to, I agree with her, that to market something successfully,
+Dialogue: 0,0:08:31.96,0:08:33.12,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} it should do some more things.
+Dialogue: 0,0:08:32.97,0:08:37.61,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} It should be something new. It should do something different than just what we have.
+Dialogue: 0,0:08:37.83,0:08:40.73,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Now, of course, the other thing to think there is maybe the design.
+Dialogue: 0,0:08:37.20,0:08:37.66,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} what we have.
+Dialogue: 0,0:08:40.93,0:08:44.87,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} yeah design should be yeah it should be different all the almost like trend you know
+Dialogue: 0,0:08:44.87,0:08:45.01,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} like early
+Dialogue: 0,0:08:44.10,0:08:47.82,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} like trendy you know like earlier we saw maybe it should be something trendy you know
+Dialogue: 0,0:08:47.82,0:08:55.78,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} maybe different colors or materials also or you know um so yeah shapes right you know
+Dialogue: 0,0:08:55.78,0:08:58.58,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} like kidney shaped feels better in your hand or something you know
+Dialogue: 0,0:08:47.73,0:08:48.85,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} You know, maybe you shouldn't.
+Dialogue: 0,0:08:48.84,0:08:49.24,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} different
+Dialogue: 0,0:08:49.60,0:08:49.90,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} collar
+Dialogue: 0,0:08:49.92,0:08:50.44,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} or
+Dialogue: 0,0:08:50.63,0:08:50.99,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} material
+Dialogue: 0,0:08:50.94,0:08:52.52,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} or you know
+Dialogue: 0,0:08:56.91,0:09:02.51,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} better in your hand or something. Okay, friendly shape. Yeah. That would help. I think
+Dialogue: 0,0:09:02.51,0:09:08.27,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} another thing that would help is if it beeps when you clap because I think one of
+Dialogue: 0,0:09:08.27,0:09:11.63,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} the big things that happens is people lose them. They can't find it. That's true.
+Dialogue: 0,0:09:04.03,0:09:04.25,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Yes.
+Dialogue: 0,0:09:12.38,0:09:17.26,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} That is true because they put the newspaper or they put it behind a plant or, you
+Dialogue: 0,0:09:17.26,0:09:21.95,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} know, whatever. And suddenly the phone rings and they want to turn the TV off. And
+Dialogue: 0,0:09:21.95,0:09:29.78,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} they say, where the hell is my remote control? Yeah. Or if it's really in a dark spot
+Dialogue: 0,0:09:29.78,0:09:36.21,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} that it gives out a sound or a signal. So it should either beep or a light should...
+Dialogue: 0,0:09:25.97,0:09:26.91,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Well, or yeah, or...
+Dialogue: 0,0:09:31.94,0:09:36.04,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} sound or a signal or something like that. So it should either beep or a light should
+Dialogue: 0,0:09:36.04,0:09:36.32,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} blink.
+Dialogue: 0,0:09:36.60,0:09:41.24,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} If lost, signal, throw a signal, you know.
+Dialogue: 0,0:09:36.63,0:09:37.69,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} If lost...
+Dialogue: 0,0:09:38.88,0:09:43.40,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} signal, throw a signal, you know. Yeah, maybe it should have a light so that we can
+Dialogue: 0,0:09:43.40,0:09:45.24,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} just recognize where it is.
+Dialogue: 0,0:09:45.56,0:09:49.88,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Exactly, I mean, just that's why I say I'm just saying throw signal meaning just whether
+Dialogue: 0,0:09:49.88,0:09:52.26,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} it's a beep or whether a light or a light.
+Dialogue: 0,0:09:45.58,0:09:47.82,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} Exactly. I mean, just that's what I say.
+Dialogue: 0,0:09:50.93,0:09:57.97,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} whether a light or a light. Do you think a good clue for that is that it would respond
+Dialogue: 0,0:09:57.97,0:10:04.11,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} to a clap, or it would respond to your voice, or it would respond... What should you
+Dialogue: 0,0:10:04.11,0:10:05.49,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} have to do to make it beep or blink?
+Dialogue: 0,0:10:05.58,0:10:10.79,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Okay, my idea is maybe that the minute it's really hidden, in other words, if it's
+Dialogue: 0,0:10:10.79,0:10:17.10,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} like in a dark spot, meaning, you know, like a newspaper is on top, a sweater is on
+Dialogue: 0,0:10:17.10,0:10:24.57,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} top or it's behind a plant. at that moment it's like what you call it the light sensors
+Dialogue: 0,0:10:24.57,0:10:30.97,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} you know. In that moment it has a sensor, it gets a certain darkness, it has a sensor
+Dialogue: 0,0:10:30.97,0:10:35.37,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} and it gives out a signal. Whether that be a light signal or a beep, I mean that we
+Dialogue: 0,0:10:35.37,0:10:36.92,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} can discuss that later you know.
+Dialogue: 0,0:10:25.47,0:10:25.77,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Okay.
+Dialogue: 0,0:10:25.88,0:10:28.86,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} in that moment It gets a certain...
+Dialogue: 0,0:10:35.51,0:10:38.88,Speaker 5,,0,0,0,,{1}[Speaker 5]{0} can discuss that later, you know. Yeah, and...
+Dialogue: 0,0:10:38.84,0:10:39.36,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} So the last
+Dialogue: 0,0:10:38.97,0:10:41.03,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} So the light sensor would activate the signal.
+Dialogue: 0,0:10:41.20,0:10:44.94,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} That's right. You know, that would be right. You have to have some kind of sensor.
+Dialogue: 0,0:10:45.24,0:10:51.98,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} And I think voice or clapping, that's not specific enough. I know there are the lamps
+Dialogue: 0,0:10:51.98,0:10:56.62,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} and stuff, you know, you can clap on and off. But I think they only work to a certain
+Dialogue: 0,0:10:56.62,0:10:56.94,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} degree.
+Dialogue: 0,0:10:52.89,0:10:53.21,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} can clap
+Dialogue: 0,0:10:58.02,0:11:01.64,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} But it could be someplace really obvious and you still wouldn't be able to find it.
+Dialogue: 0,0:11:03.93,0:11:05.49,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} What with? Well, because you're speaking.
+Dialogue: 0,0:11:04.03,0:11:04.61,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} What with...
+Dialogue: 0,0:11:05.11,0:11:08.95,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Well, because you're silly, because people are silly. Oh, yeah, well, but then those
+Dialogue: 0,0:11:08.95,0:11:09.63,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} people became...
+Dialogue: 0,0:11:07.59,0:11:10.29,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Oh, yeah, well, but then those people, we can't help everybody.
+Dialogue: 0,0:11:10.36,0:11:14.58,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} well if we're like on top of your bookcase and you usually kept it on the coffee table
+Dialogue: 0,0:11:14.58,0:11:15.50,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} um
+Dialogue: 0,0:11:17.60,0:11:19.46,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} You know, we have to move along.
+Dialogue: 0,0:11:18.05,0:11:21.87,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} We have to move along. Yeah, we have to move along. But I think we have some good
+Dialogue: 0,0:11:21.87,0:11:23.69,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} points to start with here.
+Dialogue: 0,0:11:22.14,0:11:22.62,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} good points
+Dialogue: 0,0:11:25.71,0:11:30.57,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Okay, the next meeting will be in 30 minutes. I think you all... Did you get notices
+Dialogue: 0,0:11:30.57,0:11:33.47,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} on your computer for this? Okay, so you got the notice.
+Dialogue: 0,0:11:31.50,0:11:32.14,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} computer for this? Okay.
+Dialogue: 0,0:11:36.46,0:11:42.46,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} the working design, I guess that's the function, who is this, the industrial designer?
+Dialogue: 0,0:11:42.64,0:11:43.78,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Yeah. That's you?
+Dialogue: 0,0:11:44.50,0:11:46.48,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} yeah it's functioning yeah exactly
+Dialogue: 0,0:11:46.71,0:11:50.83,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Okay, so we're looking for a working design when we come back.
+Dialogue: 0,0:11:50.08,0:11:55.44,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} when we come back. Working design, yeah. It's mainly technical functional design.
+Dialogue: 0,0:11:54.03,0:11:58.10,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Maybe to get... And then the technical function, you are the technical function, so
+Dialogue: 0,0:11:58.10,0:12:02.92,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} you are the working design. So you have a working design and then a functional design.
+Dialogue: 0,0:12:00.27,0:12:00.85,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} you have a working
+Dialogue: 0,0:12:04.31,0:12:09.53,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} And the marketing manager is coming up with some user requirements specification,
+Dialogue: 0,0:12:09.99,0:12:15.45,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} like friendliness and what we just discussed in general. That would be your idea.
+Dialogue: 0,0:12:15.59,0:12:22.53,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} And, of course, price. That the price is a good price. I mean, the price is given,
+Dialogue: 0,0:12:22.61,0:12:24.45,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} but that was...
+Dialogue: 0,0:12:21.22,0:12:21.58,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Mm hmm.
+Dialogue: 0,0:12:25.11,0:12:29.27,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} We have to justify that price by having sufficient features to make it sell at that
+Dialogue: 0,0:12:29.27,0:12:29.73,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} price. That's right.
+Dialogue: 0,0:12:26.44,0:12:26.64,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} That's right.
+Dialogue: 0,0:12:29.50,0:12:36.62,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} That's right. And you will get specific instructions for that. I think that's the
+Dialogue: 0,0:12:36.62,0:12:37.10,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} end of the show.
+Dialogue: 0,0:12:36.93,0:12:37.17,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} the show.
+Dialogue: 0,0:12:44.59,0:12:45.69,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} So, um...
+Dialogue: 0,0:12:45.87,0:12:55.17,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} We have, well, we have two, three minutes. Any questions at this point or suggestions?
+Dialogue: 0,0:12:57.11,0:13:04.05,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} I think basically you will get instructions to work with and if you have any questions
+Dialogue: 0,0:13:04.05,0:13:06.77,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} I guess you can...
+Dialogue: 0,0:13:02.86,0:13:03.38,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} And if you have.
+Dialogue: 0,0:13:06.86,0:13:12.22,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Okay, I think I have enough to think about for our next meeting. How about you people?
+Dialogue: 0,0:13:10.85,0:13:11.16,Speaker 1,,0,0,0,,{1}[Speaker 1]{0} Mm -hmm.
+Dialogue: 0,0:13:11.37,0:13:13.37,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} How about you people? Yeah, you're going to have it.
+Dialogue: 0,0:13:13.44,0:13:13.76,Speaker 4,,0,0,0,,{1}[Speaker 4]{0} Thank you.
+Dialogue: 0,0:13:15.45,0:13:23.05,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} Okay. All right. Well, then we see you in about 30 minutes and see what we can come
+Dialogue: 0,0:13:23.05,0:13:25.39,Speaker 2,,0,0,0,,{1}[Speaker 2]{0} up with. Okay. Very good. Okay. Yes.
+Dialogue: 0,0:13:23.62,0:13:24.38,Speaker 3,,0,0,0,,{1}[Speaker 3]{0} Okay, very good.

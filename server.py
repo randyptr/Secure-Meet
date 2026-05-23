@@ -15,11 +15,11 @@ print("Pre-loading models...")
 from src.pipeline import _get_detector, _get_verifier, _get_vad, _get_asr, _get_diarizer
 from src.pipeline import admit_attendee, get_session_id, process_meeting
 from src.config import DATA_DIR
-from src.db.database import init_db, get_all_speaker_profiles, delete_speaker_profile, get_transcript_for_meeting, get_meeting
+from src.db.database import init_db, get_all_speaker_profiles, delete_speaker_profile, get_transcript_for_meeting, get_meeting, get_all_meetings
 from src.utils.audio_io import load_audio, save_audio
 from src.utils.reset import clear_session
 
-print("  AASIST Anti-Spoofing..."); _get_detector()
+print("  Garystafford Anti-Spoofing..."); _get_detector()
 print("  ECAPA-TDNN..."); _get_verifier()
 print("  VAD..."); _get_vad()
 print("  Whisper..."); _get_asr()
@@ -97,20 +97,105 @@ def api_admit(audio: UploadFile = File(...)):
 
 @app.post("/api/meeting/process")
 async def api_process_meeting(audio: UploadFile = File(...), mode: str = Form("pre_recorded")):
+    import queue, threading
+
     tmp = save_upload(audio, "meeting")
-    progress_stages = []
+    progress_q = queue.Queue()
+
     def progress_cb(stage):
-        progress_stages.append(stage)
-    try:
-        output = process_meeting(str(tmp), mode=mode, progress_callback=progress_cb)
-        return {
-            "meeting_id": output["meeting_id"],
-            "utterances": len(output["transcript"]),
-            "transcript": output["transcript"],
-            "progress": progress_stages,
-        }
-    finally:
-        tmp.unlink(missing_ok=True)
+        progress_q.put(stage)
+
+    result_holder = [None]
+    error_holder = [None]
+
+    def run_pipeline():
+        try:
+            result_holder[0] = process_meeting(str(tmp), mode=mode, progress_callback=progress_cb)
+        except Exception as e:
+            error_holder[0] = str(e)
+        finally:
+            progress_q.put(None)  # sentinel
+            tmp.unlink(missing_ok=True)
+
+    thread = threading.Thread(target=run_pipeline)
+    thread.start()
+
+    def event_stream():
+        while True:
+            try:
+                stage = progress_q.get(timeout=15)
+            except queue.Empty:
+                # Send heartbeat to keep connection alive
+                yield f"data: {json.dumps({'type': 'heartbeat'})}\n\n"
+                continue
+            if stage is None:
+                # Pipeline finished
+                if error_holder[0]:
+                    yield f"data: {json.dumps({'type': 'error', 'message': error_holder[0]})}\n\n"
+                else:
+                    out = result_holder[0]
+                    yield f"data: {json.dumps({'type': 'done', 'meeting_id': out['meeting_id'], 'utterances': len(out['transcript']), 'transcript': out['transcript']})}\n\n"
+                break
+            else:
+                yield f"data: {json.dumps({'type': 'progress', 'stage': stage})}\n\n"
+
+    return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+
+@app.post("/api/meeting/process-path")
+async def api_process_meeting_path(body: dict):
+    import queue, threading
+
+    audio_path = Path(body.get("path", ""))
+    mode = body.get("mode", "pre_recorded")
+
+    if not audio_path.exists():
+        return JSONResponse({"error": f"File not found: {audio_path}"}, 400)
+
+    progress_q = queue.Queue()
+
+    def progress_cb(stage):
+        progress_q.put(stage)
+
+    result_holder = [None]
+    error_holder = [None]
+
+    def run_pipeline():
+        try:
+            result_holder[0] = process_meeting(str(audio_path), mode=mode, progress_callback=progress_cb)
+        except Exception as e:
+            error_holder[0] = str(e)
+        finally:
+            progress_q.put(None)
+
+    thread = threading.Thread(target=run_pipeline)
+    thread.start()
+
+    def event_stream():
+        while True:
+            try:
+                stage = progress_q.get(timeout=15)
+            except queue.Empty:
+                yield f"data: {json.dumps({'type': 'heartbeat'})}\n\n"
+                continue
+            if stage is None:
+                if error_holder[0]:
+                    yield f"data: {json.dumps({'type': 'error', 'message': error_holder[0]})}\n\n"
+                else:
+                    out = result_holder[0]
+                    yield f"data: {json.dumps({'type': 'done', 'meeting_id': out['meeting_id'], 'utterances': len(out['transcript']), 'transcript': out['transcript']})}\n\n"
+                break
+            else:
+                yield f"data: {json.dumps({'type': 'progress', 'stage': stage})}\n\n"
+
+    return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+
+@app.get("/api/meetings")
+def api_list_meetings():
+    meetings = get_all_meetings()
+    return [{"id": m["id"], "session_name": m["session_name"], "status": m["status"],
+             "started_at": m["started_at"], "completed_at": m["completed_at"]} for m in meetings]
 
 
 @app.get("/api/meeting/{meeting_id}/transcript")

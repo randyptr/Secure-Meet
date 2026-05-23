@@ -10,7 +10,7 @@ from src.db.database import (
     insert_admission_log,
     get_all_speaker_profiles,
 )
-from src.models.aasist_anti_spoof import AASISTAntiSpoofDetector as AntiSpoofDetector
+from src.models.deepfake_detector import AntiSpoofDetector
 from src.models.speaker_verify import SpeakerVerifier
 from src.models.vad import VAD
 from src.models.asr import ASR

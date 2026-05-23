@@ -181,6 +181,13 @@ def update_meeting_status(meeting_id: str, status: str) -> None:
     conn.close()
 
 
+def get_all_meetings() -> list[dict]:
+    conn = get_connection()
+    rows = conn.execute("SELECT * FROM meetings ORDER BY started_at DESC").fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
 def get_meeting(meeting_id: str) -> Optional[dict]:
     conn = get_connection()
     row = conn.execute("SELECT * FROM meetings WHERE id = ?", (meeting_id,)).fetchone()

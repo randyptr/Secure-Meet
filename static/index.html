@@ -54,6 +54,16 @@ input[type=file]{padding:5px 8px;font-size:13px}
 .recording{background:#da3633!important;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
 #rec-status{font-size:12px;color:#d29922;margin:4px 0;min-height:18px}
+.md h1,.md h2,.md h3{color:#58a6ff;margin:12px 0 6px 0;font-size:15px}
+.md h1{font-size:17px}
+.md h2{font-size:15px;border-bottom:1px solid #21262d;padding-bottom:4px}
+.md h3{font-size:14px}
+.md ul,.md ol{margin:6px 0 6px 20px}
+.md li{margin:3px 0}
+.md strong{color:#e1e4e8}
+.md em{color:#d2a8ff;font-style:italic}
+.md p{margin:6px 0}
+.md hr{border:none;border-top:1px solid #30363d;margin:10px 0}
 </style>
 </head>
 <body>
@@ -124,31 +134,64 @@ input[type=file]{padding:5px 8px;font-size:13px}
 
 <!-- MEETING -->
 <div id="panel-meeting" class="panel">
-  <div class="card">
-    <h3>Process Meeting</h3>
-    <input type="file" id="meeting-audio" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*">
-    <div style="text-align:center;color:#484f58;margin:8px 0">— or —</div>
-    <button id="meet-rec-btn" onclick="toggleMeetRecording()">🎤 Record from Microphone (Live Demo)</button>
-    <div id="meet-rec-status"></div>
-    <button class="btn-primary" id="process-btn" onclick="processMeeting()">▶️ Process Audio</button>
-    <div id="meeting-msg" style="margin-top:8px"></div>
-    <div class="progress-bar" id="progress-bar-container" style="display:none"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
-    <ul class="progress-stages" id="progress-stages"></ul>
+  <div class="row">
+    <div class="col">
+      <div class="card">
+        <h3>Process New Meeting</h3>
+        <label>Local File Path</label>
+        <input id="meeting-path" placeholder="e.g. /Users/f/Downloads/meeting_1_10min.mp3">
+        <div style="text-align:center;color:#484f58;margin:8px 0">— or upload —</div>
+        <input type="file" id="meeting-audio" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*">
+        <div style="text-align:center;color:#484f58;margin:8px 0">— or —</div>
+        <button id="meet-rec-btn" onclick="toggleMeetRecording()">🎤 Record from Microphone (Live Demo)</button>
+        <div id="meet-rec-status"></div>
+        <button class="btn-primary" id="process-btn" onclick="processMeeting()">▶️ Process Audio</button>
+        <div id="meeting-msg" style="margin-top:8px"></div>
+        <div class="progress-bar" id="progress-bar-container" style="display:none"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+        <ul class="progress-stages" id="progress-stages"></ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Previous Meetings</h3>
+        <select id="meeting-history" onchange="loadMeetingTranscript()" style="margin-bottom:8px">
+          <option value="">-- Select a meeting --</option>
+        </select>
+        <div id="meeting-history-info" style="font-size:13px;color:#8b949e;margin-top:4px"></div>
+      </div>
+    </div>
   </div>
   <div class="card" id="transcript-card" style="display:none">
     <h3>Transcript <span id="meeting-id-label"></span></h3>
-    <table><thead><tr><th>Speaker</th><th>Time</th><th>Text</th></tr></thead>
-    <tbody id="transcript-table"></tbody></table>
+    <div style="max-height:500px;overflow-y:auto">
+      <table><thead><tr><th style="width:120px">Speaker</th><th style="width:100px">Time</th><th>Text</th></tr></thead>
+      <tbody id="transcript-table"></tbody></table>
+    </div>
   </div>
 </div>
 
 <!-- INTELLIGENCE -->
 <div id="panel-intel" class="panel">
+  <div class="card">
+    <h3>Select Meeting</h3>
+    <select id="intel-mid" onchange="onMeetingSelect()" style="margin-bottom:8px">
+      <option value="">-- Select a meeting --</option>
+    </select>
+    <div id="intel-meeting-info" style="font-size:13px;color:#8b949e;margin-top:4px"></div>
+  </div>
+
+  <div class="card" id="intel-transcript-card" style="display:none">
+    <h3>Transcript <span id="intel-utt-count" style="color:#8b949e;font-size:13px"></span></h3>
+    <div style="max-height:400px;overflow-y:auto;margin-top:10px">
+      <table><thead><tr><th style="width:120px">Speaker</th><th style="width:80px">Time</th><th>Text</th></tr></thead>
+      <tbody id="intel-transcript-table"></tbody></table>
+    </div>
+  </div>
+
   <div class="row">
     <div class="col">
       <div class="card">
-        <h3>Meeting ID</h3>
-        <input id="intel-mid" placeholder="Meeting ID from processing">
+        <h3>Summary</h3>
         <button class="btn-primary" onclick="genSummary()">📋 Generate Summary</button>
         <div id="summary-output" style="margin-top:10px;font-size:13px;line-height:1.6"></div>
       </div>
@@ -172,7 +215,26 @@ input[type=file]{padding:5px 8px;font-size:13px}
 
 <script>
 const API = '';
-let meetingId = '';
+let meetingId = localStorage.getItem('securemeet_meeting_id') || '';
+
+function renderMarkdown(text) {
+  let html = text
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+    .replace(/^---$/gm, '<hr>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/^\* (.+)$/gm, '<li>$1</li>')
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
+    .replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+  // Wrap consecutive <li> in <ul>
+  html = html.replace(/((?:<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+  // Remaining newlines to <br> (but not after block elements)
+  html = html.replace(/(<\/h[123]>|<\/ul>|<\/li>|<hr>)\n/g, '$1');
+  html = html.replace(/\n/g, '<br>');
+  return '<div class="md">' + html + '</div>';
+}
 let mediaRecorder = null;
 let audioChunks = [];
 let recordingBlob = null;
@@ -189,6 +251,127 @@ function switchTab(name) {
   document.getElementById('panel-'+name).classList.add('active');
   event.target.classList.add('active');
   if (name === 'enroll') loadProfiles();
+  if (name === 'meeting') loadMeetingHistory();
+  if (name === 'intel') loadMeetings();
+}
+
+async function loadMeetings() {
+  const sel = document.getElementById('intel-mid');
+  const prev = sel.value || meetingId;
+  try {
+    const r = await fetch(API+'/api/meetings');
+    const data = await r.json();
+    sel.innerHTML = '<option value="">-- Select a meeting --</option>';
+    data.forEach(m => {
+      const date = m.started_at ? m.started_at.slice(0, 16).replace('T',' ') : '';
+      const label = `${m.id.slice(0,8)} — ${m.session_name} (${date}) [${m.status}]`;
+      sel.innerHTML += `<option value="${m.id}" ${m.id === prev ? 'selected' : ''}>${label}</option>`;
+    });
+    if (prev) { sel.value = prev; onMeetingSelect(); }
+  } catch(e) { console.error('Failed to load meetings', e); }
+}
+
+async function onMeetingSelect() {
+  const mid = document.getElementById('intel-mid').value;
+  meetingId = mid;
+  localStorage.setItem('securemeet_meeting_id', mid);
+  document.getElementById('meeting-id-label').innerText = mid ? ` (${mid})` : '';
+
+  const card = document.getElementById('intel-transcript-card');
+  const tbody = document.getElementById('intel-transcript-table');
+  const count = document.getElementById('intel-utt-count');
+  const info = document.getElementById('intel-meeting-info');
+
+  // Clear previous outputs
+  document.getElementById('summary-output').innerHTML = '';
+  document.getElementById('report-output').innerHTML = '';
+  document.getElementById('qa-chat').innerHTML = '';
+
+  if (!mid) {
+    card.style.display = 'none';
+    info.innerHTML = '';
+    return;
+  }
+
+  info.innerHTML = '<span class="msg-warn">Loading transcript...</span>';
+  try {
+    const r = await fetch(API+`/api/meeting/${mid}/transcript`);
+    const data = await r.json();
+    const utts = data.transcript || [];
+    if (utts.length === 0) {
+      card.style.display = 'none';
+      info.innerHTML = '<span class="msg-warn">No transcript found for this meeting.</span>';
+      return;
+    }
+    // Show speakers list
+    const speakers = [...new Set(utts.map(u => u.speaker))];
+    info.innerHTML = `<strong>${utts.length}</strong> utterances &middot; Speakers: ${speakers.join(', ')}`;
+    count.innerText = `(${utts.length} utterances)`;
+
+    // Auto-fill attendee dropdown with first speaker
+    const attendeeInput = document.getElementById('report-attendee');
+    if (!attendeeInput.value) attendeeInput.value = speakers[0] || '';
+
+    tbody.innerHTML = utts.map(u => {
+      const start = u.start_time != null ? u.start_time.toFixed(1) + 's' : '';
+      const end = u.end_time != null ? u.end_time.toFixed(1) + 's' : '';
+      return `<tr><td><strong>${u.speaker}</strong></td><td>${start} — ${end}</td><td>${u.text}</td></tr>`;
+    }).join('');
+    card.style.display = 'block';
+  } catch(e) {
+    info.innerHTML = '<span class="msg-err">Failed to load transcript.</span>';
+    card.style.display = 'none';
+  }
+}
+
+async function loadMeetingHistory() {
+  const sel = document.getElementById('meeting-history');
+  try {
+    const r = await fetch(API+'/api/meetings');
+    const data = await r.json();
+    sel.innerHTML = '<option value="">-- Select a meeting --</option>';
+    data.forEach(m => {
+      const date = m.started_at ? m.started_at.slice(0, 16).replace('T',' ') : '';
+      const label = `${m.id.slice(0,8)} — ${m.session_name} (${date}) [${m.status}]`;
+      sel.innerHTML += `<option value="${m.id}">${label}</option>`;
+    });
+  } catch(e) { console.error('Failed to load meeting history', e); }
+}
+
+async function loadMeetingTranscript() {
+  const mid = document.getElementById('meeting-history').value;
+  const card = document.getElementById('transcript-card');
+  const tbody = document.getElementById('transcript-table');
+  const label = document.getElementById('meeting-id-label');
+  const info = document.getElementById('meeting-history-info');
+
+  if (!mid) { card.style.display = 'none'; info.innerHTML = ''; return; }
+
+  info.innerHTML = '<span class="msg-warn">Loading transcript...</span>';
+  try {
+    const r = await fetch(API+`/api/meeting/${mid}/transcript`);
+    const data = await r.json();
+    const utts = data.transcript || [];
+    if (utts.length === 0) {
+      card.style.display = 'none';
+      info.innerHTML = '<span class="msg-warn">No transcript found.</span>';
+      return;
+    }
+    const speakers = [...new Set(utts.map(u => u.speaker))];
+    info.innerHTML = `<strong>${utts.length}</strong> utterances &middot; Speakers: ${speakers.join(', ')}`;
+    label.innerText = ` (${mid})`;
+    meetingId = mid;
+    localStorage.setItem('securemeet_meeting_id', mid);
+    tbody.innerHTML = utts.map(u => {
+      const start = u.start_time != null ? u.start_time.toFixed(1) + 's' : '';
+      const end = u.end_time != null ? u.end_time.toFixed(1) + 's' : '';
+      return `<tr><td><strong>${u.speaker}</strong></td><td>${start} — ${end}</td><td>${u.text}</td></tr>`;
+    }).join('');
+    card.style.display = 'block';
+  } catch(e) {
+    info.innerHTML = '<span class="msg-err">Failed to load transcript.</span>';
+    card.style.display = 'none';
+  }
 }
 
 async function loadProfiles() {
@@ -363,9 +546,10 @@ async function verifyAttendee() {
 /* ── Meeting ───────────────────────────────────────────────────── */
 
 async function processMeeting() {
+  const localPath = document.getElementById('meeting-path').value.trim();
   let file = document.getElementById('meeting-audio').files[0];
   const msg = document.getElementById('meeting-msg');
-  if (!file && !meetRecordingBlob) { msg.innerHTML='<span class="msg-err">Upload a file or record from microphone</span>'; return; }
+  if (!localPath && !file && !meetRecordingBlob) { msg.innerHTML='<span class="msg-err">Enter a path, upload a file, or record from microphone</span>'; return; }
   const btn = document.getElementById('process-btn');
   btn.disabled = true;
 
@@ -374,8 +558,26 @@ async function processMeeting() {
   const barFill = document.getElementById('progress-fill');
   barContainer.style.display = 'block';
   barFill.style.width = '5%';
-  stages.innerHTML = '<li class="active">Starting pipeline...</li>';
+  stages.innerHTML = localPath
+    ? '<li class="active">Loading audio from local path...</li>'
+    : '<li class="active">Uploading audio to server...</li>';
   msg.innerHTML = '<span class="msg-warn">⏳ Processing meeting audio...</span>';
+
+  // Use path-based endpoint if local path provided
+  if (localPath) {
+    try {
+      const response = await fetch(API+'/api/meeting/process-path', {
+        method:'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({path: localPath, mode: 'pre_recorded'})
+      });
+      return await handleSSEStream(response, stages, barFill, barContainer, msg, btn);
+    } catch(e) {
+      msg.innerHTML = `<span class="msg-err">❌ Error: ${e.message}</span>`;
+      btn.disabled = false;
+      return;
+    }
+  }
 
   const fd = new FormData();
   if (file) {
@@ -385,31 +587,76 @@ async function processMeeting() {
     meetRecordingBlob = null;
     document.getElementById('meet-rec-status').textContent = '';
   }
-  const r = await fetch(API+'/api/meeting/process', {method:'POST', body:fd});
-  const d = await r.json();
-  meetingId = d.meeting_id;
 
-  if (d.progress) {
-    const total = Math.max(d.progress.length, 6);
-    stages.innerHTML = d.progress.map((s,i) => {
-      const pct = Math.round(((i+1)/total)*100);
-      barFill.style.width = pct+'%';
-      return `<li class="done">${s}</li>`;
-    }).join('');
-  } else {
-    stages.innerHTML = '<li class="done">VAD ✓</li><li class="done">ASR ✓</li><li class="done">Diarization ✓</li><li class="done">Name Mapping ✓</li><li class="done">Merge ✓</li>';
+  try {
+    const response = await fetch(API+'/api/meeting/process', {method:'POST', body:fd});
+    await handleSSEStream(response, stages, barFill, barContainer, msg, btn);
+  } catch(e) {
+    msg.innerHTML = `<span class="msg-err">❌ Connection error: ${e.message}</span>`;
+    btn.disabled = false;
   }
-  barFill.style.width = '100%';
-
-  msg.innerHTML = `<span class="msg-ok">✅ Meeting ${d.meeting_id}: ${d.utterances} utterances</span>`;
-  document.getElementById('meeting-id-label').innerText = ` (${d.meeting_id})`;
-  document.getElementById('intel-mid').value = d.meeting_id;
-  document.getElementById('transcript-card').style.display = 'block';
-  document.getElementById('transcript-table').innerHTML = d.transcript.map(u =>
-    `<tr><td><strong>${u.speaker}</strong></td><td>${u.start?.toFixed(1)}s</td><td>${u.text}</td></tr>`
-  ).join('');
-  btn.disabled = false;
   document.getElementById('meeting-audio').value = '';
+}
+
+async function handleSSEStream(response, stages, barFill, barContainer, msg, btn) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let stageCount = 0;
+  const expectedStages = 4;
+
+  while (true) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, {stream: true});
+
+    const lines = buffer.split('\n');
+    buffer = lines.pop();
+
+    for (const line of lines) {
+      if (!line.startsWith('data: ')) continue;
+      const data = JSON.parse(line.slice(6));
+
+      if (data.type === 'heartbeat') {
+        continue;
+      }
+      else if (data.type === 'progress') {
+        stageCount++;
+        const pct = Math.min(95, Math.round((stageCount / expectedStages) * 90) + 5);
+        barFill.style.width = pct + '%';
+        let html = '';
+        const allStages = Array.from(stages.querySelectorAll('li')).map(li => li.textContent.replace(/^[✓⏳] /, ''));
+        allStages.push(data.stage);
+        for (let i = 0; i < allStages.length; i++) {
+          if (i < allStages.length - 1) {
+            html += `<li class="done">${allStages[i]}</li>`;
+          } else {
+            html += `<li class="active">${allStages[i]}</li>`;
+          }
+        }
+        stages.innerHTML = html;
+      }
+      else if (data.type === 'done') {
+        barFill.style.width = '100%';
+        stages.querySelectorAll('li.active').forEach(li => { li.className = 'done'; });
+        meetingId = data.meeting_id;
+        localStorage.setItem('securemeet_meeting_id', meetingId);
+        msg.innerHTML = `<span class="msg-ok">✅ Meeting ${data.meeting_id}: ${data.utterances} utterances</span>`;
+        document.getElementById('meeting-id-label').innerText = ` (${data.meeting_id})`;
+        loadMeetings();  // refresh dropdown with new meeting
+        document.getElementById('transcript-card').style.display = 'block';
+        document.getElementById('transcript-table').innerHTML = data.transcript.map(u =>
+          `<tr><td><strong>${u.speaker}</strong></td><td>${u.start?.toFixed(1)}s</td><td>${u.text}</td></tr>`
+        ).join('');
+      }
+      else if (data.type === 'error') {
+        barFill.style.width = '100%';
+        barFill.style.background = '#da3633';
+        msg.innerHTML = `<span class="msg-err">❌ Error: ${data.message}</span>`;
+      }
+    }
+  }
+  btn.disabled = false;
 }
 
 /* ── Intelligence ───────────────────────────────────────────────── */
@@ -423,7 +670,7 @@ async function genSummary() {
   const r = await fetch(API+'/api/intelligence/summary', {method:'POST', body:fd});
   const d = await r.json();
   if (d.error) { out.innerHTML = `<span class="msg-err">❌ ${d.error}</span>`; return; }
-  out.innerHTML = d.summary.replace(/\n/g,'<br>');
+  out.innerHTML = renderMarkdown(d.summary);
 }
 
 async function genReport() {
@@ -436,7 +683,7 @@ async function genReport() {
   const r = await fetch(API+'/api/intelligence/report', {method:'POST', body:fd});
   const d = await r.json();
   if (d.error) { out.innerHTML = `<span class="msg-err">❌ ${d.error}</span>`; return; }
-  out.innerHTML = d.report.replace(/\n/g,'<br>');
+  out.innerHTML = renderMarkdown(d.report);
 }
 
 async function askQuestion() {
@@ -449,7 +696,7 @@ async function askQuestion() {
   const r = await fetch(API+'/api/intelligence/qa', {method:'POST', body:fd});
   const d = await r.json();
   if (d.error) { chat.innerHTML += `<div class="chat-msg chat-bot"><span class="msg-err">${d.error}</span></div>`; return; }
-  let html = `<div class="chat-msg chat-bot"><strong>Assistant:</strong> ${d.answer.replace(/\n/g,'<br>')}`;
+  let html = `<div class="chat-msg chat-bot"><strong>Assistant:</strong> ${renderMarkdown(d.answer)}`;
   if (d.sources && d.sources.length) {
     html += '<div class="chat-sources">Sources: ' + d.sources.map(s => `[${s.speaker} @ ${s.start_time?.toFixed(0)}s]`).join(', ') + '</div>';
   }

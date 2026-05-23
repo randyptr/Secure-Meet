@@ -19,7 +19,7 @@ VERIFY_MODEL = "speechbrain/spkrec-ecapa-voxceleb"
 VERIFY_THRESHOLD = 0.25         # cosine similarity
 
 # ── ASR ────────────────────────────────────────────────────────────
-WHISPER_MODEL = "large-v3"      # or "medium" for faster, "base" for fastest
+WHISPER_MODEL = "medium"      # or "medium" for faster, "base" for fastest
 USE_MLX_WHISPER = True          # set False to force CPU whisper
 
 # ── Diarization ────────────────────────────────────────────────────
@@ -35,7 +35,7 @@ LLM_MAX_TOKENS = 2048
 # ── RAG ────────────────────────────────────────────────────────────
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 FAISS_INDEX_TYPE = "IndexFlatIP"
-RAG_TOP_K = 3
+RAG_TOP_K = 5
 RAG_CHUNK_SIZE = 1
 
 # ── Logging ────────────────────────────────────────────────────────

@@ -27,21 +27,35 @@ Enrollment → Admission → Meeting Processing → Intelligence
     │            │               │                  │
     │    Anti-spoof + Verify     │           LLM Summary
     │                            │           Personal Reports
-    ECAPA-TDNN         VAD→ASR→Diarize→Merge    RAG Q&A
+    ECAPA-TDNN         ASR→Diarize→Assign       RAG Q&A
 ```
+
+### Meeting Pipeline: Old vs Current
+
+**Old flow** (still in codebase, unused):
+```
+VAD → ASR (per segment) → SpeakerChangeDetector → merge_transcript()
+```
+Rule-based speaker change detection with segment-level ASR. Less accurate due to limited Whisper context and heuristic-based turn detection.
+
+**Current flow** (active):
+```
+ASR (full audio) → Diarization (pyannote) → _assign_speaker() per word
+```
+Full-audio ASR gives Whisper better context for transcription. Neural diarization model handles "who spoke when" with higher accuracy, especially for overlapping speech and fast turn-taking. Each word is assigned a speaker based on diarization timestamps.
 
 ## Pipeline Components
 
 | Phase | Component | Model |
 |-------|-----------|-------|
-| Admission | Anti-Spoofing | wav2vec2 XLSR-300m + AASIST (SSL) |
-| Admission | Speaker Verification | `speechbrain/spkrec-ecapa-voxceleb` (ECAPA-TDNN) |
-| Meeting | VAD | `pyannote/segmentation-3.0` |
-| Meeting | ASR | `openai/whisper` medium |
+| Admission | Anti-Spoofing | `garystafford/wav2vec2-deepfake-voice-detector` (wav2vec2-xls-r-300m fine-tuned) |
+| Admission | Speaker Verification | `speechbrain/spkrec-ecapa-voxceleb` (ECAPA-TDNN, 192-dim) |
+| Meeting | VAD | `pyannote/segmentation-3.0` (old flow only) |
+| Meeting | ASR | `openai/whisper` medium (MLX-accelerated on Apple Silicon) |
 | Meeting | Diarization | `pyannote/speaker-diarization-3.1` |
 | Meeting | Name Mapping | ECAPA-TDNN cosine similarity |
 | Intelligence | LLM | `gemma3:4b` via Ollama |
-| Intelligence | RAG | `sentence-transformers/all-MiniLM-L6-v2` + FAISS |
+| Intelligence | RAG | `sentence-transformers/all-MiniLM-L6-v2` + FAISS (speaker-aware retrieval) |
 
 ## Project Structure
 
@@ -50,11 +64,6 @@ secure-meet/
 ├── server.py                # FastAPI backend (all API routes)
 ├── static/
 │   └── index.html           # Frontend UI (4 tabs, vanilla HTML/JS)
-├── ssl_antispoofing/        # SSL anti-spoofing model weights
-│   ├── Best_LA_model_for_DF.pth
-│   ├── LA_model.pth
-│   ├── SSL_Anti-spoofing/   # Original model code
-│   └── eval/                # Test samples for evaluation
 ├── Enrolment/               # Pre-collected enrollment audio
 │   ├── enrollment_*.wav     # 10 speakers, 30s 16kHz mono
 │   └── Original MP3/        # Meeting audio for testing
@@ -62,12 +71,11 @@ secure-meet/
 │   ├── config.py
 │   ├── pipeline.py
 │   ├── models/
-│   │   ├── ssl_anti_spoof.py      # SSL XLSR + AASIST wrapper
-│   │   ├── ssl_model_def.py       # Model architecture definition
-│   │   ├── speaker_verify.py      # ECAPA enrollment + verification
-│   │   ├── vad.py                 # pyannote VAD
-│   │   ├── asr.py                 # Whisper ASR
-│   │   ├── speaker_change.py      # Turn boundary detection
+│   │   ├── deepfake_detector.py    # wav2vec2 deepfake voice detector
+│   │   ├── speaker_verify.py      # ECAPA-TDNN enrollment + verification
+│   │   ├── vad.py                 # pyannote VAD (old flow)
+│   │   ├── asr.py                 # Whisper ASR (MLX / CPU)
+│   │   ├── speaker_change.py      # Turn boundary detection (old flow)
 │   │   └── diarization.py         # pyannote diarization + name mapping
 │   ├── intelligence/
 │   │   ├── llm_client.py
@@ -94,8 +102,8 @@ secure-meet/
 |-----|----------|
 | **Enrollment** | Upload/record voice samples → enroll speakers with ECAPA-TDNN embeddings |
 | **Admission** | Upload/record voice → anti-spoofing check → speaker verification → admit/deny |
-| **Meeting** | Upload/record meeting audio → full pipeline: VAD → ASR → Diarization → Merge → speaker-attributed transcript |
-| **Intelligence** | Generate meeting summaries, per-attendee reports, and RAG-based Q&A via Ollama |
+| **Meeting** | Upload/record/local path → full pipeline with SSE progress streaming → speaker-attributed transcript. Browse previous meetings from dropdown |
+| **Intelligence** | Select any meeting from dropdown → view transcript → generate summaries, per-attendee reports, and speaker-aware RAG Q&A via Ollama. Markdown rendering for all AI outputs |
 
 ## API Endpoints
 
@@ -107,7 +115,9 @@ secure-meet/
 | GET | `/api/profiles` | List enrolled speakers |
 | DELETE | `/api/profiles/{id}` | Delete a speaker profile |
 | POST | `/api/admit` | Run anti-spoofing + verification |
-| POST | `/api/meeting/process` | Run full meeting pipeline |
+| POST | `/api/meeting/process` | Run full meeting pipeline (SSE streaming) |
+| POST | `/api/meeting/process-path` | Process from local file path (no upload) |
+| GET | `/api/meetings` | List all meetings |
 | GET | `/api/meeting/{id}/transcript` | Get transcript for a meeting |
 | POST | `/api/intelligence/summary` | Generate meeting summary |
 | POST | `/api/intelligence/report` | Generate personal report |
@@ -131,7 +141,10 @@ Results saved to `data/outputs/eval_results.json`:
 ## Notes
 
 - Built for macOS Apple Silicon M1 Pro
-- All models run on CPU (no GPU required)
-- Anti-spoofing models show strong domain mismatch — effective on ASVspoof benchmark but do not generalize to unseen spoofing methods
+- Whisper uses MLX acceleration on Apple Silicon (falls back to CPU)
+- Anti-spoofing uses `garystafford/wav2vec2-deepfake-voice-detector` — successfully detects AI-cloned voices (86-93% fake) while passing real voice (93% real). Does not cover presentation/replay attacks, but clone detection is the priority for online meetings
+- RAG Q&A uses speaker-aware retrieval: when a question mentions a speaker name, chunks are filtered to that speaker before semantic search
+- Meeting processing streams real-time progress via SSE (Server-Sent Events) with heartbeat keep-alive
+- All anti-spoofing models are cached at `~/.cache/huggingface/hub/`
 - See `notes.md` for development log, findings, and limitations
 - See `plan.md` for the full implementation roadmap

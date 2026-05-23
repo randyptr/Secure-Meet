@@ -24,7 +24,7 @@ def _pick_device() -> str:
     return "cpu"
 
 
-class AASISTAntiSpoofDetector:
+class AntiSpoofDetector:
     """Deepfake voice detector using wav2vec2-xlsr fine-tuned classifier."""
 
     def __init__(self):

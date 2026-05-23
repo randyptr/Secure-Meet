@@ -6,6 +6,7 @@ from pyannote.audio.pipelines import SpeakerDiarization
 
 from src.config import DIARIZATION_MODEL, NAME_MAP_THRESHOLD, SAMPLE_RATE, DATA_DIR
 from src.db.database import get_all_speaker_profiles
+from src.models.speaker_verify import SpeakerVerifier
 from src.utils.audio_io import load_audio
 from src.utils.logging_setup import get_logger
 
@@ -59,16 +60,30 @@ class Diarizer:
         if not profiles:
             return [{"speaker": s["speaker"], "start": s["start"], "end": s["end"]} for s in segments]
 
-        # Use pyannote's own embeddings directly — no re-extraction needed
+        # Use ECAPA-TDNN to extract embeddings from audio segments
+        # (same model used for enrollment, so embeddings are in the same space)
+        verifier = SpeakerVerifier()
+        audio = load_audio(audio_path, sr=SAMPLE_RATE)
+        cluster_embeddings = {}
+
+        for s in segments:
+            label = s["speaker"]
+            if label not in cluster_embeddings:
+                start_idx = int(s["start"] * SAMPLE_RATE)
+                end_idx = int(s["end"] * SAMPLE_RATE)
+                segment_audio = audio[start_idx:end_idx]
+                if len(segment_audio) < SAMPLE_RATE:
+                    continue
+                emb = verifier.extract_embedding(segment_audio)
+                emb = emb / (np.linalg.norm(emb) + 1e-8)
+                cluster_embeddings[label] = emb
+
         result = []
         for s in segments:
             label = s["speaker"]
             best_name = label
-
-            if label in self._last_embeddings:
-                emb = self._last_embeddings[label]
-                emb = emb / (np.linalg.norm(emb) + 1e-8)
-
+            if label in cluster_embeddings:
+                emb = cluster_embeddings[label]
                 best_sim = -1
                 for profile in profiles:
                     stored_emb = np.frombuffer(profile["embedding"], dtype=np.float32)
@@ -77,6 +92,5 @@ class Diarizer:
                     if sim > best_sim and sim > NAME_MAP_THRESHOLD:
                         best_sim = sim
                         best_name = profile["name"]
-
             result.append({"speaker": best_name, "start": s["start"], "end": s["end"]})
         return result

@@ -1,7 +1,6 @@
-import os
 import numpy as np
 import torch
-from pyannote.audio import Inference, Model
+from speechbrain.inference.speaker import EncoderClassifier
 
 from src.config import (
     VERIFY_MODEL,
@@ -22,24 +21,24 @@ logger = get_logger(__name__)
 class SpeakerVerifier:
     def __init__(self):
         device = "cuda" if torch.cuda.is_available() else "cpu"
-        auth_token = os.environ.get("HF_TOKEN", True)
-        model = Model.from_pretrained(VERIFY_MODEL, token=auth_token)
-        self.inference = Inference(
-            model,
-            window="whole",
-            device=torch.device(device),
+        self.classifier = EncoderClassifier.from_hparams(
+            source=VERIFY_MODEL,
+            run_opts={"device": device},
+            savedir=str(DATA_DIR / "cache" / "ecapa"),
         )
         self.device = device
-        logger.info("wespeaker loaded on %s (%s)", device, VERIFY_MODEL)
+        logger.info("ECAPA-TDNN loaded on %s (%s)", device, VERIFY_MODEL)
 
     def extract_embedding(self, audio: np.ndarray, sr: int = SAMPLE_RATE) -> np.ndarray:
         if sr != SAMPLE_RATE:
             import librosa
             audio = librosa.resample(audio, orig_sr=sr, target_sr=SAMPLE_RATE)
         audio = audio.astype(np.float32)
-        waveform = torch.from_numpy(audio[None, :])
-        emb = self.inference({"waveform": waveform, "sample_rate": SAMPLE_RATE})
-        return emb.flatten()
+        tensor = torch.from_numpy(audio).unsqueeze(0).to(self.device)
+        with torch.no_grad():
+            embedding = self.classifier.encode_batch(tensor)
+        emb = embedding.cpu().numpy().flatten()
+        return emb
 
     def enroll(self, name: str, role: str, utterances: list[np.ndarray]) -> int:
         embeddings = []

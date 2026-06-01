@@ -125,7 +125,7 @@ input[type=file]{padding:5px 8px;font-size:13px}
     <div class="col2">
       <div class="card">
         <h3>Admission Results</h3>
-        <table><thead><tr><th>Name</th><th>Status</th><th>Verify Score</th></tr></thead>
+        <table><thead><tr><th>Name</th><th>Status</th><th>Anti-Spoof</th><th>Verify Score</th></tr></thead>
         <tbody id="admit-table"></tbody></table>
       </div>
     </div>
@@ -531,15 +531,19 @@ async function verifyAttendee() {
   }
   const r = await fetch(API+'/api/admit', {method:'POST', body:fd});
   const d = await r.json();
+  const spoofScore = d.scores?.anti_spoof;
+  const spoofPct = spoofScore != null ? (spoofScore * 100).toFixed(1) + '% real' : 'N/A';
+  const verifyScore = d.scores?.verify != null ? d.scores.verify.toFixed(4) : 'N/A';
   if (d.status === 'admitted') {
-    msg.innerHTML = `<span class="msg-ok">✅ Admitted as ${d.name} (sim: ${d.scores?.verify?.toFixed(4)})</span>`;
+    msg.innerHTML = `<span class="msg-ok">✅ Admitted as ${d.name} (verify: ${verifyScore}, anti-spoof: ${spoofPct})</span>`;
   } else if (d.status === 'spoofed') {
-    msg.innerHTML = '<span class="msg-err">❌ Spoofed — rejected</span>';
+    msg.innerHTML = `<span class="msg-err">❌ Spoofed — rejected (${spoofPct})</span>`;
   } else {
-    msg.innerHTML = '<span class="msg-warn">❌ Denied — voice not recognized</span>';
+    msg.innerHTML = `<span class="msg-warn">❌ Denied — voice not recognized (verify: ${verifyScore}, anti-spoof: ${spoofPct})</span>`;
   }
+  const statusClass = d.status === 'admitted' ? 'status-ok' : 'status-err';
   document.getElementById('admit-table').innerHTML =
-    `<tr><td>${d.name||'Unknown'}</td><td><span class="status ${d.status==='admitted'?'status-ok':'status-err'}">${d.status.toUpperCase()}</span></td><td>${d.scores?.verify?.toFixed(4)||'N/A'}</td></tr>`;
+    `<tr><td>${d.name||'Unknown'}</td><td><span class="status ${statusClass}">${d.status.toUpperCase()}</span></td><td>${spoofPct}</td><td>${verifyScore}</td></tr>`;
   document.getElementById('admit-audio').value = '';
 }
 

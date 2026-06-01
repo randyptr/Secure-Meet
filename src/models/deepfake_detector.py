@@ -1,22 +1,22 @@
-"""Anti-spoofing / deepfake voice detection using wav2vec2 classifier.
+"""Anti-spoofing / deepfake voice detection using DF_Arena_1B.
 
-Model: garystafford/wav2vec2-deepfake-voice-detector
-Based on: wav2vec2-xls-r-300m fine-tuned for deepfake audio classification
-Output: 0=real, 1=fake
+Model: Speech-Arena-2025/DF_Arena_1B_V_1
+Universal antispoofing model (1B params) trained on speech, singing,
+and environmental deepfake data.
+Output: bonafide score (0.0-1.0), higher = more likely real.
 """
 import numpy as np
-import torch
 
 from src.config import SAMPLE_RATE, ANTI_SPOOF_THRESHOLD
 from src.utils.logging_setup import get_logger
 
 logger = get_logger(__name__)
 
-DEEPFAKE_MODEL = "garystafford/wav2vec2-deepfake-voice-detector"
-FEATURE_EXTRACTOR_MODEL = "facebook/wav2vec2-xls-r-300m"
+DEEPFAKE_MODEL = "Speech-Arena-2025/DF_Arena_1B_V_1"
 
 
 def _pick_device() -> str:
+    import torch
     if torch.cuda.is_available():
         return "cuda"
     if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
@@ -25,19 +25,17 @@ def _pick_device() -> str:
 
 
 class AntiSpoofDetector:
-    """Deepfake voice detector using wav2vec2-xlsr fine-tuned classifier."""
+    """Deepfake voice detector using DF_Arena_1B."""
 
     def __init__(self):
-        from transformers import AutoModelForAudioClassification, Wav2Vec2FeatureExtractor
+        from transformers import pipeline
 
         self.device = _pick_device()
-
-        self.model = AutoModelForAudioClassification.from_pretrained(
-            DEEPFAKE_MODEL
-        ).eval().to(self.device)
-
-        self.feature_extractor = Wav2Vec2FeatureExtractor.from_pretrained(
-            FEATURE_EXTRACTOR_MODEL
+        self.pipe = pipeline(
+            "antispoofing",
+            model=DEEPFAKE_MODEL,
+            trust_remote_code=True,
+            device=self.device,
         )
 
         logger.info("Deepfake voice detector loaded on %s (%s)", self.device, DEEPFAKE_MODEL)
@@ -46,7 +44,7 @@ class AntiSpoofDetector:
         """Predict whether audio is bonafide or spoofed.
 
         Returns:
-            (is_bona_fide, score): score is probability of being real (0.0-1.0)
+            (is_bona_fide, score): score is bonafide probability (0.0-1.0)
         """
         # Resample to 16kHz if needed
         if sr != 16000:
@@ -55,17 +53,8 @@ class AntiSpoofDetector:
 
         audio = audio.astype(np.float32)
 
-        # Extract features
-        inputs = self.feature_extractor(
-            audio, sampling_rate=16000, return_tensors="pt", padding=True
-        )
-        inputs = {k: v.to(self.device) for k, v in inputs.items()}
-
-        with torch.inference_mode():
-            logits = self.model(**inputs).logits
-            probs = torch.softmax(logits, dim=-1)
-            # id2label: 0=real, 1=fake
-            score_real = probs[0, 0].item()
+        result = self.pipe(audio)
+        score_real = result["all_scores"]["bonafide"]
 
         is_bona_fide = score_real > ANTI_SPOOF_THRESHOLD
         return is_bona_fide, score_real

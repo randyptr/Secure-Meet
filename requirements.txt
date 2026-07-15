@@ -16,3 +16,6 @@ pandas
 markdown
 pytest
 requests
+meeteval
+huggingface_hub
+tqdm

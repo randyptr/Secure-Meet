@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 .env
 .claude
+plan.md
 
 antispoofing_eval_samples
 # Large model weights (too big for GitHub)

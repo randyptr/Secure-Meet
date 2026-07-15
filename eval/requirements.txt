@@ -1,3 +1,0 @@
-meeteval
-huggingface_hub
-tqdm
